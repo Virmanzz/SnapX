@@ -1,0 +1,6 @@
+{
+  "appId": "com.virmanzz.snapx",
+  "appName": "SnapX",
+  "webDir": "src",
+  "bundledWebRuntime": false
+}
