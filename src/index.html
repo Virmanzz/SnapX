@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SnapX Benchmark</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #0d1117; color: #c9d1d9; padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+.container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 15px; }
+.header { background: linear-gradient(135deg, #1f6feb, #58a6ff); color: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(31, 111, 235, 0.3); }
+.header h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+.header p { font-size: 13px; opacity: 0.9; margin-top: 5px; }
+.card { background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 12px; }
+.card h3 { font-size: 15px; color: #58a6ff; display: flex; align-items: center; gap: 8px; }
+.specs-grid { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 13px; }
+.spec-item { background: #0d1117; border: 1px solid #21262d; padding: 10px; border-radius: 8px; word-break: break-word; }
+.spec-item span { display: block; font-size: 11px; color: #8b949e; margin-bottom: 2px; }
+.spec-item b { font-size: 13px; color: #e6edf3; }
+.btn { background-color: #238636; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; text-align: center; transition: 0.2s; box-shadow: 0 3px 6px rgba(0,0,0,0.2); }
+.btn:active { transform: scale(0.98); background-color: #2ea043; }
+.btn:disabled { background-color: #21262d; color: #484f58; cursor: not-allowed; box-shadow: none; }
+.progress-bar { width: 100%; height: 6px; background: #21262d; border-radius: 3px; overflow: hidden; display: none; margin-top: 4px; }
+.progress-fill { width: 0%; height: 100%; background: #58a6ff; transition: width 0.1s linear; }
+.score-box { background: #0d1117; border: 1px solid #21262d; padding: 12px; border-radius: 8px; text-align: center; font-size: 14px; display: none; }
+.score-val { font-size: 20px; font-weight: bold; color: #3fb950; margin-top: 4px; }
+.history-list { font-size: 12px; color: #8b949e; display: flex; flex-direction: column; gap: 6px; max-height: 120px; overflow-y: auto; }
+.history-item { background: #0d1117; padding: 8px; border-radius: 6px; border: 1px solid #21262d; display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>SNAPX</h1>
+<p>Mobile Performance Dashboard</p>
+</div>
+
+<!-- Info Device -->
+<div class="card">
+<h3>📱 Informasi Perangkat</h3>
+<div class="specs-grid">
+<div class="spec-item"><span>User Agent</span><b id="userAgent">Memuat...</b></div>
+<div class="spec-item"><span>Platform</span><b id="devicePlatform">Memuat...</b></div>
+<div class="spec-item"><span>CPU Cores (Concurrency)</span><b id="cpuCores">Memuat...</b></div>
+<div class="spec-item"><span>Estimasi RAM (Device Memory)</span><b id="deviceRam">Memuat...</b></div>
+</div>
+</div>
+
+<!-- CPU Benchmark -->
+<div class="card">
+<h3>⚡ CPU Benchmark (Math Loop)</h3>
+<p style="font-size:12px; color:#8b949e;">Menguji kecepatan eksekusi operasi matematika berulang menggunakan JavaScript.</p>
+<button class="btn" id="benchmarkBtn" onclick="runCpuBenchmark()">Jalankan Benchmark</button>
+<div class="progress-bar" id="cpuProgress"><div class="progress-fill" id="cpuFill"></div></div>
+<div class="score-box" id="cpuScoreBox">
+Hasil Tes CPU
+<div class="score-val" id="cpuScore">0 Ops/s</div>
+<div style="font-size: 11px; color: #8b949e; margin-top: 4px;" id="cpuTime">Waktu: 0 ms</div>
+</div>
+</div>
+
+<!-- Riwayat Benchmark -->
+<div class="card">
+<h3>📊 Riwayat Hasil Terakhir</h3>
+<div class="history-list" id="historyList">
+<div style="text-align: center; color: #484f58; padding: 10px;">Belum ada riwayat pengujian.</div>
+</div>
+</div>
+</div>
+
+<script>
+// Deteksi Informasi Perangkat
+function initDeviceInfo() {
+document.getElementById('userAgent').innerText = navigator.userAgent;
+let platform = navigator.userAgentData?.platform || navigator.platform || "Tidak diketahui";
+document.getElementById('devicePlatform').innerText = platform;
+document.getElementById('cpuCores').innerText = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' Cores' : 'Tidak didukung';
+document.getElementById('deviceRam').innerText = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' GB' : 'Tidak didukung (Estimasi Terbatas)';
+}
+initDeviceInfo();
+
+let benchmarkHistory = [];
+
+// Logika CPU Benchmark
+function runCpuBenchmark() {
+const btn = document.getElementById('benchmarkBtn');
+const prog = document.getElementById('cpuProgress');
+const fill = document.getElementById('cpuFill');
+const scoreBox = document.getElementById('cpuScoreBox');
+const scoreVal = document.getElementById('cpuScore');
+const timeVal = document.getElementById('cpuTime');
+const historyList = document.getElementById('historyList');
+
+btn.disabled = true;
+prog.style.display = 'block';
+scoreBox.style.display = 'none';
+fill.style.width = '0%';
+
+let progress = 0;
+let interval = setInterval(() => {
+progress += 20;
+fill.style.width = progress + '%';
+if(progress >= 100) {
+clearInterval(interval);
+
+// Mulai Tes Matematika Berat
+let start = performance.now();
+let count = 0;
+let limit = 15000000; // 15 juta iterasi
+for(let i = 0; i < limit; i++) {
+count += Math.sqrt(i) * Math.sin(i);
+}
+let end = performance.now();
+let durationMs = end - start;
+let opsPerSec = Math.round((limit / durationMs) * 1000);
+
+scoreVal.innerText = opsPerSec.toLocaleString() + ' Ops/s';
+timeVal.innerText = 'Waktu eksekusi: ' + durationMs.toFixed(2) + ' ms';
+scoreBox.style.display = 'block';
+prog.style.display = 'none';
+btn.disabled = false;
+
+// Tambahkan ke Riwayat
+let timestamp = new Date().toLocaleTimeString();
+benchmarkHistory.unshift({ time: timestamp, score: opsPerSec.toLocaleString() + ' Ops/s', duration: durationMs.toFixed(0) + ' ms' });
+if(benchmarkHistory.length > 5) benchmarkHistory.pop();
+
+renderHistory();
+}
+}, 50);
+}
+
+function renderHistory() {
+const historyList = document.getElementById('historyList');
+if(benchmarkHistory.length === 0) {
+historyList.innerHTML = '<div style="text-align: center; color: #484f58; padding: 10px;">Belum ada riwayat pengujian.</div>';
+return;
+}
+let html = '';
+benchmarkHistory.forEach(item => {
+html += `<div class="history-item"><span>${item.time}</span><b style="color: #3fb950;">${item.score}</b> <span style="color: #8b949e;">(${item.duration})</span></div>`;
+});
+historyList.innerHTML = html;
+}
+</script>
+</body>
+</html>
