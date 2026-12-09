@@ -2,137 +2,306 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SnapAI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:#0f0f12;color:#ececf1;height:100vh;display:flex;flex-direction:column}
-header{padding:14px 16px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;background:#0f0f12}
-.logo{font-weight:800;font-size:20px}.logo span{color:#8b5cf6}
-#welcome{flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 24px 24px;text-align:center;overflow-y:auto}
-.biglogo{font-size:42px;font-weight:900;margin-bottom:10px}.biglogo span{color:#8b5cf6}
-#welcome h1{font-size:26px;margin-bottom:8px}
-#welcome p{color:#9a9aa3;margin-bottom:24px;line-height:1.5}
-.keybox{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
-input,textarea,select{width:100%;background:#1a1a1f;border:1px solid #2a2a30;color:#fff;border-radius:14px;padding:14px;outline:none;font-size:15px}
-button{background:#8b5cf6;color:#fff;border:none;border-radius:14px;padding:14px;font-weight:700;cursor:pointer;font-size:15px}
-.links{margin-top:20px;width:100%;max-width:420px;text-align:left;background:#141419;border:1px solid #222;border-radius:16px;padding:16px}
-.links h3{font-size:15px;margin-bottom:10px}
-.links a{display:block;color:#a78bfa;text-decoration:none;padding:8px 0;border-bottom:1px solid #222;font-size:14px}
-.links a:last-child{border:none}
-.models{margin-top:14px;width:100%;max-width:420px;text-align:left;background:#141419;border:1px solid #222;border-radius:16px;padding:16px}
-.models h3{font-size:15px;margin-bottom:10px}
-.models p{font-size:13px;color:#9a9aa3;line-height:1.6;margin:0;text-align:left}
-#chatWrap{flex:1;display:none;flex-direction:column;overflow:hidden}
-#messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#0b141a}
-.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.5;white-space:pre-wrap;word-break:break-word;font-size:15px}
-.user{align-self:flex-end;background:#005c4b;color:#fff;border-bottom-right-radius:4px}
-.ai{align-self:flex-start;background:#1f2c34;color:#fff;border-bottom-left-radius:4px}
-.inputbar{padding:10px;border-top:1px solid #222;display:flex;gap:8px;background:#1f2c34;align-items:center}
-.inputbar textarea{flex:1;resize:none;height:46px;border-radius:24px;padding:12px 16px;background:#2a3942;border:none}
-.inputbar button{width:46px;height:46px;border-radius:50%;padding:0;font-size:18px;background:#00a884;flex-shrink:0}
-small{color:#777}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#131314;color:#e3e3e3}
+#welcome{max-width:480px;margin:40px auto;padding:24px;text-align:center}
+.biglogo{font-size:42px;font-weight:800}
+.biglogo span{color:#a8c7fa}
+select,input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #444;background:#1e1f20;color:#fff}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#a8c7fa;color:#000;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+#error{display:none;background:#3b1111;color:#ff8a8a;padding:12px;border-radius:12px;margin:10px 0;text-align:left}
+.links a{color:#a8c7fa;margin:0 6px;font-size:13px}
+#app{display:none;height:100vh;flex-direction:row;overflow:hidden}
+#sidebar{width:280px;background:#1e1f20;padding:16px;display:flex;flex-direction:column;gap:12px}
+#sidebar.hidden{display:none}
+#search{margin:0}
+#history{flex:1;overflow-y:auto}
+.histItem{padding:12px;border-radius:12px;cursor:pointer;margin:4px 0;display:flex;justify-content:space-between;align-items:center}
+.histItem:hover{background:#282a2c}
+.histItem.active{background:#004a77}
+#main{flex:1;display:flex;flex-direction:column}
+#topbar{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.iconBtn{width:auto;background:none;color:#fff;font-size:22px;padding:6px 10px}
+#messages{flex:1;overflow-y:auto;padding:20px;max-width:800px;width:100%;margin:0 auto}
+.hello{font-size:28px;line-height:1.3;margin:40px 0 20px}
+.chip{display:inline-block;background:#1e1f20;padding:10px 16px;border-radius:20px;margin:6px 6px 6px 0;cursor:pointer}
+.msg{padding:12px 0;line-height:1.6;white-space:pre-wrap}
+.msg.user{background:#282a2c;padding:12px 16px;border-radius:20px;margin-left:auto;max-width:85%;width:fit-content}
+.msg img{max-width:240px;border-radius:12px;display:block;margin-bottom:8px}
+#preview{display:none;padding:8px 16px;max-width:800px;margin:0 auto;width:100%}
+#preview img{height:70px;border-radius:12px}
+#inputbar{padding:12px 16px 20px;max-width:800px;width:100%;margin:0 auto}
+#inputbox{display:flex;align-items:center;gap:8px;background:#1e1f20;border-radius:28px;padding:6px 8px 6px 16px}
+#text{flex:1;background:none;border:0;margin:0;padding:10px 0}
+#text:focus{outline:none}
+.sendBtn{width:44px;height:44px;border-radius:50%;padding:0;font-size:18px}
+.sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10}
+.sheetBox{position:absolute;bottom:0;left:0;right:0;background:#282a2c;border-radius:24px 24px 0 0;padding:20px}
+.sheetItem{padding:16px;font-size:17px;cursor:pointer}
+@media(max-width:700px){#sidebar{position:fixed;inset:0 auto 0 0;z-index:5}}
 </style>
 </head>
 <body>
-<header><div class="logo">Snap<span>AI</span></div><small id="status">Belum login</small></header>
 
 <div id="welcome">
   <div class="biglogo">Snap<span>AI</span></div>
-  <h1>Hai, Selamat Datang 👋</h1>
-  <p>Masukin API Key lu buat mulai chat<br>Key disimpan di HP lu aja, aman</p>
-
-  <div class="keybox">
-    <select id="provider">
-      <option value="groq">Groq - Llama 3.3 70B</option>
-      <option value="openrouter">OpenRouter - Semua Model</option>
-      <option value="gemini">Google Gemini 2.5 Flash</option>
-    </select>
-    <input id="keyInput" type="text" placeholder="Paste API Key lu di sini">
-    <button onclick="saveKey()">Masuk ke SnapAI</button>
-  </div>
-
-  <div class="links">
-    <h3>Link Ambil Key Resmi:</h3>
-    <a href="https://console.groq.com/keys" target="_blank">1. Groq - console.groq.com/keys</a>
-    <a href="https://openrouter.ai/keys" target="_blank">2. OpenRouter - openrouter.ai/keys</a>
-    <a href="https://aistudio.google.com/app/apikey" target="_blank">3. Gemini - aistudio.google.com/app/apikey</a>
-    <a href="https://cloud.cerebras.ai" target="_blank">4. Cerebras - cloud.cerebras.ai</a>
-  </div>
-
-  <div class="models">
-    <h3>Model AI Yang Bisa Dipakai:</h3>
-    <p>
-    • Groq: llama-3.3-70b-versatile, llama-3.1-8b-instant<br>
-    • OpenRouter: meta-llama/llama-3.3-70b-instruct:free, deepseek/deepseek-chat:free, google/gemini-2.0-flash-exp:free, qwen/qwen-2.5-72b-instruct:free<br>
-    • Gemini: gemini-2.5-flash, gemini-2.5-pro
-    </p>
+  <p>Masukin API Key lu buat mulai</p>
+  <select id="provider">
+    <option value="gemini">Gemini - Bisa Foto</option>
+    <option value="openrouter">OpenRouter - Bisa Foto</option>
+    <option value="groq">Groq</option>
+    <option value="cerebras">Cerebras</option>
+  </select>
+  <select id="model"></select>
+  <input id="apikey" type="password" placeholder="Paste API Key lu di sini">
+  <div id="error"></div>
+  <button id="loginBtn" onclick="login()">MASUK</button>
+  <div class="links" style="margin-top:14px">
+    <a href="https://aistudio.google.com/apikey" target="_blank">Gemini</a>
+    <a href="https://console.groq.com/keys" target="_blank">Groq</a>
+    <a href="https://openrouter.ai/settings/keys" target="_blank">OpenRouter</a>
+    <a href="https://cloud.cerebras.ai" target="_blank">Cerebras</a>
   </div>
 </div>
 
-<div id="chatWrap">
-  <div id="messages"></div>
-  <div class="inputbar">
-    <textarea id="prompt" placeholder="Ketik pesan..."></textarea>
-    <button onclick="send()">➤</button>
+<div id="app">
+  <div id="sidebar">
+    <input id="search" placeholder="Telusuri percakapan" oninput="renderHistory()">
+    <button onclick="newChat()" style="text-align:left">✏️ Percakapan baru</button>
+    <div style="color:#aaa;font-size:13px;margin-top:8px">Percakapan</div>
+    <div id="history"></div>
+    <button onclick="logout()" style="background:#333;color:#fff">Logout</button>
+  </div>
+
+  <div id="main">
+    <div id="topbar">
+      <button class="iconBtn" onclick="toggleSidebar()">☰</button>
+      <b style="flex:1;text-align:center">SnapAI</b>
+      <button class="iconBtn" onclick="newChat()">＋</button>
+    </div>
+    <div id="messages"></div>
+    <div id="preview"><img id="previewImg"><button onclick="clearImage()" style="width:auto;padding:6px 12px;margin-left:8px">Hapus foto</button></div>
+    <div id="inputbar">
+      <div id="inputbox">
+        <button class="iconBtn" onclick="openSheet()">＋</button>
+        <input id="text" placeholder="Minta SnapAI...">
+        <button class="sendBtn" onclick="send()">↑</button>
+      </div>
+    </div>
   </div>
 </div>
+
+<div class="sheet" id="sheet" onclick="closeSheet()">
+  <div class="sheetBox" onclick="event.stopPropagation()">
+    <div class="sheetItem" onclick="pickImage('camera')">📷 Kamera</div>
+    <div class="sheetItem" onclick="pickImage('gallery')">🖼️ Galeri</div>
+    <div class="sheetItem" onclick="pickImage('gallery')">📎 File</div>
+  </div>
+</div>
+<input type="file" id="fileInput" accept="image/*" style="display:none">
 
 <script>
-let apiKey=localStorage.getItem("snap_key")||"";
-let provider=localStorage.getItem("snap_provider")||"groq";
-if(apiKey) enterChat();
+const models = {
+  gemini: [
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash",
+    "gemini-1.5-flash-8b",
+    "gemini-1.5-pro"
+  ],
+  openrouter: [
+    "deepseek/deepseek-r1:free",
+    "deepseek/deepseek-chat-v3-0324:free",
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "meta-llama/llama-3.2-3b-instruct:free",
+    "google/gemini-2.0-flash-exp:free",
+    "google/gemma-3-27b-it:free",
+    "qwen/qwen-2.5-72b-instruct:free",
+    "qwen/qwen2.5-vl-72b-instruct:free",
+    "mistralai/mistral-small-3.1-24b-instruct:free",
+    "microsoft/phi-4:free",
+    "nvidia/llama-3.1-nemotron-70b-instruct:free",
+    "deepseek/deepseek-chat-v3-0324",
+    "meta-llama/llama-3.3-70b-instruct"
+  ],
+  groq: [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "gemma2-9b-it",
+    "mixtral-8x7b-32768",
+    "qwen-qwq-32b",
+    "deepseek-r1-distill-llama-70b",
+    "llama3-70b-8192",
+    "llama3-8b-8192"
+  ],
+  cerebras: [
+    "llama3.1-8b",
+    "llama-3.3-70b",
+    "qwen-3-32b",
+    "deepseek-r1-distill-llama-70b"
+  ]
+};
 
-function saveKey(){
-  const v=document.getElementById("keyInput").value.trim();
-  const p=document.getElementById("provider").value;
-  if(!v) return alert("Isi key-nya dulu bre");
-  apiKey=v; provider=p;
-  localStorage.setItem("snap_key",v);
-  localStorage.setItem("snap_provider",p);
-  enterChat();
-}
-function enterChat(){
-  document.getElementById("welcome").style.display="none";
-  document.getElementById("chatWrap").style.display="flex";
-  document.getElementById("status").textContent="Online • "+provider.toUpperCase();
-  addMsg("Hai! Gue SnapAI, mau tanya apa hari ini?","ai");
-}
-function addMsg(text,who){
-  const d=document.createElement("div"); d.className="msg "+who; d.textContent=text;
-  document.getElementById("messages").appendChild(d);
-  document.getElementById("messages").scrollTop=999999;
-  return d;
-}
-async function send(){
-  const inp=document.getElementById("prompt"); const text=inp.value.trim(); if(!text) return;
-  inp.value=""; addMsg(text,"user");
-  const loading=addMsg("SnapAI lagi mikir...","ai");
+let currentChatId=null;
+let attachedImage=null;
+
+const providerEl=document.getElementById('provider');
+const modelEl=document.getElementById('model');
+const errorEl=document.getElementById('error');
+function updateModels(){modelEl.innerHTML=models[providerEl.value].map(m=>`<option>${m}</option>`).join('')}
+providerEl.onchange=updateModels;updateModels();
+
+function showError(m){errorEl.style.display='block';errorEl.textContent='Kode Error: '+m}
+async function testKey(p,k){
   try{
-    let url, model, headers;
-    if(provider==="groq"){
-      url="https://api.groq.com/openai/v1/chat/completions";
-      model="llama-3.3-70b-versatile";
-      headers={"Content-Type":"application/json","Authorization":"Bearer "+apiKey};
-    } else if(provider==="openrouter"){
-      url="https://openrouter.ai/api/v1/chat/completions";
-      model="meta-llama/llama-3.3-70b-instruct:free";
-      headers={"Content-Type":"application/json","Authorization":"Bearer "+apiKey};
-    } else {
-      url="https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-      model="gemini-2.5-flash";
-      headers={"Content-Type":"application/json","Authorization":"Bearer "+apiKey};
-    }
-    const res=await fetch(url,{
-      method:"POST", headers:headers,
-      body:JSON.stringify({model:model,messages:[{role:"system",content:"Kamu adalah SnapAI, asisten AI ramah, jawab Bahasa Indonesia santai."},{role:"user",content:text}]})
-    });
-    const data=await res.json();
-    if(data.error) throw new Error(data.error.message||JSON.stringify(data.error));
-    loading.textContent=data.choices[0].message.content;
-  }catch(e){ loading.textContent="Error bre: "+e.message; }
+    let r;
+    if(p==='gemini') r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));
+    if(p==='groq') r=await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:'Bearer '+k}});
+    if(p==='openrouter') r=await fetch('https://openrouter.ai/api/v1/auth/key',{headers:{Authorization:'Bearer '+k}});
+    if(p==='cerebras') r=await fetch('https://api.cerebras.ai/v1/models',{headers:{Authorization:'Bearer '+k}});
+    return r.ok;
+  }catch(e){return false}
 }
-document.getElementById("prompt")?.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+async function login(){
+  errorEl.style.display='none';
+  const p=providerEl.value,m=modelEl.value,k=document.getElementById('apikey').value.trim();
+  if(!k){showError('API Key masih kosong bre');return}
+  const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Mengecek key...';
+  const valid=await testKey(p,k);
+  btn.disabled=false;btn.textContent='MASUK';
+  if(!valid){showError('API Key salah atau provider gak cocok');return}
+  localStorage.setItem('snap_provider',p);localStorage.setItem('snap_model',m);localStorage.setItem('snap_key',k);
+  enterApp();
+}
+function enterApp(){
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('app').style.display='flex';
+  if(!localStorage.getItem('snap_chats')) localStorage.setItem('snap_chats','[]');
+  newChat();renderHistory();
+}
+function logout(){['snap_provider','snap_model','snap_key'].forEach(x=>localStorage.removeItem(x));location.reload()}
+if(localStorage.getItem('snap_key')) enterApp();
+
+function getChats(){return JSON.parse(localStorage.getItem('snap_chats')||'[]')}
+function saveChats(c){localStorage.setItem('snap_chats',JSON.stringify(c))}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('hidden')}
+
+function newChat(){
+  currentChatId=Date.now().toString();
+  document.getElementById('messages').innerHTML=`
+    <div class="hello">Halo bre<br><b>Sebaiknya kita mulai dari mana?</b></div>
+    <div>
+      <span class="chip" onclick="quick('Jelasin foto ini')">🖼️ Jelasin foto</span>
+      <span class="chip" onclick="quick('Tulis apa saja tentang AI')">✍️ Tulis apa saja</span>
+      <span class="chip" onclick="quick('Kembangkan ide bisnis kopi')">💡 Kembangkan ide</span>
+    </div>`;
+  renderHistory();
+}
+function quick(t){document.getElementById('text').value=t;send()}
+
+function renderHistory(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const chats=getChats().filter(c=>c.title.toLowerCase().includes(q));
+  document.getElementById('history').innerHTML=chats.map(c=>`
+    <div class="histItem ${c.id===currentChatId?'active':''}" onclick="openChat('${c.id}')">
+      <span>${c.title.slice(0,28)}</span>
+      <span onclick="event.stopPropagation();deleteChat('${c.id}')">🗑️</span>
+    </div>`).join('')||'<div style="color:#777;padding:10px">Belum ada percakapan</div>';
+}
+function openChat(id){
+  currentChatId=id;
+  const c=getChats().find(x=>x.id===id);if(!c)return;
+  document.getElementById('messages').innerHTML=c.messages.map(m=>`
+    <div class="msg ${m.role}">${m.img?`<img src="${m.img}">`:''}${m.text}</div>`).join('');
+  renderHistory();
+}
+function deleteChat(id){saveChats(getChats().filter(c=>c.id!==id));if(id===currentChatId)newChat();renderHistory()}
+function saveMsg(role,text,img){
+  let chats=getChats();let c=chats.find(x=>x.id===currentChatId);
+  if(!c){c={id:currentChatId,title:text||'Foto',messages:[]};chats.unshift(c)}
+  c.messages.push({role,text,img});saveChats(chats);renderHistory();
+}
+
+function openSheet(){document.getElementById('sheet').style.display='block'}
+function closeSheet(){document.getElementById('sheet').style.display='none'}
+function pickImage(type){
+  closeSheet();
+  const inp=document.getElementById('fileInput');
+  if(type==='camera') inp.setAttribute('capture','environment');else inp.removeAttribute('capture');
+  inp.click();
+}
+document.getElementById('fileInput').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    attachedImage={dataUrl:reader.result,base64:reader.result.split(',')[1],mime:f.type};
+    document.getElementById('preview').style.display='block';
+    document.getElementById('previewImg').src=reader.result;
+  };
+  reader.readAsDataURL(f);
+};
+function clearImage(){attachedImage=null;document.getElementById('preview').style.display='none';document.getElementById('fileInput').value=''}
+
+async function send(){
+  const input=document.getElementById('text');
+  let text=input.value.trim();
+  if(!text && !attachedImage) return;
+  if(!text) text='Jelasin foto ini secara detail';
+  input.value='';
+
+  const provider=localStorage.getItem('snap_provider');
+  const model=localStorage.getItem('snap_model');
+  const key=localStorage.getItem('snap_key');
+  const box=document.getElementById('messages');
+  if(box.querySelector('.hello')) box.innerHTML='';
+
+  const imgUrl=attachedImage?attachedImage.dataUrl:null;
+  box.innerHTML+=`<div class="msg user">${imgUrl?`<img src="${imgUrl}">`:''}${text}</div>`;
+  saveMsg('user',text,imgUrl);
+
+  const aiDiv=document.createElement('div');aiDiv.className='msg';aiDiv.textContent='...';box.appendChild(aiDiv);
+  box.scrollTop=box.scrollHeight;
+
+  const imgToSend=attachedImage;clearImage();
+
+  try{
+    if(provider==='gemini'){
+      const parts=[{text}];
+      if(imgToSend) parts.push({inlineData:{mimeType:imgToSend.mime,data:imgToSend.base64}});
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}]})
+      });
+      if(!r.ok) throw new Error('Key ditolak server');
+      const d=await r.json();
+      aiDiv.textContent=d.candidates?.[0]?.content?.parts?.[0]?.text||'No response';
+    } else {
+      let url='';
+      if(provider==='groq') url='https://api.groq.com/openai/v1/chat/completions';
+      if(provider==='openrouter') url='https://openrouter.ai/api/v1/chat/completions';
+      if(provider==='cerebras') url='https://api.cerebras.ai/v1/chat/completions';
+      let content=text;
+      if(imgToSend && provider==='openrouter'){
+        content=[{type:'text',text},{type:'image_url',image_url:{url:imgToSend.dataUrl}}];
+      } else if(imgToSend){
+        aiDiv.textContent='Kode Error: Provider ini gak bisa baca foto bre, ganti ke Gemini / OpenRouter dulu.';
+        return;
+      }
+      const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'user',content}]})});
+      if(!r.ok) throw new Error('Key ditolak server');
+      const d=await r.json();
+      aiDiv.textContent=d.choices?.[0]?.message?.content||'No response';
+    }
+    saveMsg('ai',aiDiv.textContent,null);
+  }catch(e){
+    aiDiv.textContent='Kode Error: '+e.message;
+  }
+  box.scrollTop=box.scrollHeight;
+}
+document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
 </body>
-</html>
+          </html>
