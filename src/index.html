@@ -1,74 +1,70 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SnapAI</title>
-<meta name="theme-color" content="#0b0b14">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<style>
-:root{--bg:#0b0b14;--card:#12121e;--text:#fff;--muted:#a7a7bb;--grad:linear-gradient(135deg,#7c3aed,#06b6d4)}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{position:sticky;top:0;background:rgba(11,11,20,.92);backdrop-filter:blur(10px);padding:16px;border-bottom:1px solid #1f1f30;display:flex;align-items:center;gap:12px;z-index:2}
-header img{width:44px;height:44px;border-radius:12px}
-h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--muted);font-size:13px}
-main{max-width:860px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
-.card{background:var(--card);border:1px solid #232336;border-radius:18px;padding:16px}
-label{font-size:13px;color:var(--muted);display:block;margin-bottom:8px}
-textarea,input,select{width:100%;border:1px solid #2b2b42;background:#0f0f1a;color:#fff;border-radius:14px;padding:14px;font-size:16px;outline:none}
-textarea{min-height:150px;resize:vertical;line-height:1.5}
-button{border:0;border-radius:14px;padding:14px 16px;font-weight:700;font-size:16px;color:#fff;background:var(--grad);width:100%;cursor:pointer}
-button:disabled{opacity:.6}.ghost{background:#1c1c2c}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-.output{white-space:pre-wrap;line-height:1.65;min-height:160px;background:#0f0f1a;border:1px solid #232336;border-radius:14px;padding:14px;overflow:auto}
-.small{font-size:12px;color:var(--muted);line-height:1.5}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapAI</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+    input, select, textarea, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; }
+    button { background: #7c3aed; color: white; border: none; cursor: pointer; font-weight: bold; }
+    #output { white-space: pre-wrap; background: #f3f4f6; padding: 15px; margin-top: 15px; border-radius: 8px; }
+  </style>
 </head>
 <body>
-<header><img src="icon.png" alt="SnapAI"><div><h1>SnapAI</h1><p>AI tutor &amp; writing assistant</p></div></header>
-<main>
-<section class="card">
-<label>Groq API Key (disimpan hanya di HP lu)</label>
-<input id="key" type="password" placeholder="gsk_..." autocomplete="off">
-<p class="small">Paste API key lu sekali, nanti tersimpan otomatis di browser/HP ini.</p>
-</section>
-<section class="card">
-<label>Mode</label>
-<select id="mode">
-<option value="Tutor">Tutor — jelasin sampai paham</option>
-<option value="Penulis">Penulis — bikin tulisan rapi</option>
-<option value="Ringkasan">Ringkasan — poin-poin singkat</option>
-<option value="Ide">Ide — brainstorming</option>
-</select>
-</section>
-<section class="card">
-<label>Prompt lu</label>
-<textarea id="prompt" placeholder="Tulis pertanyaan atau perintah lu di sini..."></textarea>
-</section>
-<div class="actions"><button id="ask">Tanya SnapAI</button><button id="clear" class="ghost" type="button">Bersihkan</button></div>
-<section class="card"><label>Jawaban</label><div id="out" class="output">Jawaban SnapAI bakal muncul di sini bre.</div></section>
-</main>
-<script>
-const keyEl=document.getElementById('key'),promptEl=document.getElementById('prompt'),modeEl=document.getElementById('mode'),outEl=document.getElementById('out'),askBtn=document.getElementById('ask');
-keyEl.value=localStorage.getItem('snapai_key')||'';
-keyEl.addEventListener('input',()=>localStorage.setItem('snapai_key',keyEl.value.trim()));
-document.getElementById('clear').onclick=()=>{promptEl.value='';outEl.textContent='Jawaban SnapAI bakal muncul di sini bre.';promptEl.focus()};
-askBtn.onclick=async()=>{
-const key=keyEl.value.trim(),prompt=promptEl.value.trim(),mode=modeEl.value;
-if(!key){outEl.textContent='Isi Groq API Key dulu bre.';keyEl.focus();return}
-if(!prompt){outEl.textContent='Tulis prompt dulu bre.';promptEl.focus();return}
-askBtn.disabled=true;outEl.textContent='SnapAI lagi mikir...';
-try{
-const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'Kamu adalah SnapAI, asisten AI yang membantu, jelas, dan ramah. Mode pengguna: '+mode+'. Jawab dalam bahasa yang sama dengan pengguna.'},{role:'user',content:prompt}],temperature:0.7})});
-if(!res.ok)throw new Error('API error '+res.status+': '+(await res.text()).slice(0,300));
-const data=await res.json();
-outEl.textContent=data.choices?.[0]?.message?.content||'Tidak ada jawaban.';
-}catch(e){outEl.textContent='Error: '+e.message}
-finally{askBtn.disabled=false}
-};
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-</script>
+  <h1>SnapAI</h1>
+
+  <input type="password" id="apiKey" placeholder="Paste Groq API Key (gsk_...)">
+
+  <select id="modelSelect">
+    <option value="openai/gpt-oss-120b">GPT-OSS 120B (Pinter)</option>
+    <option value="openai/gpt-oss-20b">GPT-OSS 20B (Cepet)</option>
+  </select>
+
+  <textarea id="prompt" rows="4" placeholder="Tanya apa aja..."></textarea>
+
+  <button onclick="tanyaSnapAI()">Tanya SnapAI</button>
+
+  <div id="output">Jawaban bakal muncul di sini...</div>
+
+  <script>
+    async function tanyaSnapAI() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      const model = document.getElementById('modelSelect').value;
+      const prompt = document.getElementById('prompt').value.trim();
+      const output = document.getElementById('output');
+
+      if (!apiKey) { output.textContent = 'API Key-nya isi dulu bre'; return; }
+      if (!prompt) { output.textContent = 'Pertanyaannya isi dulu bre'; return; }
+
+      output.textContent = 'Loading...';
+
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + apiKey
+          },
+          body: JSON.stringify({
+            model: model,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          output.textContent = 'Error: ' + (data.error?.message || res.status);
+          return;
+        }
+
+        output.textContent = data.choices[0].message.content;
+      } catch (e) {
+        output.textContent = 'Error: ' + e.message;
+      }
+    }
+  </script>
 </body>
-  </html>
+</html>
