@@ -1,6 +1,8 @@
 {
-  "appId": "com.virmanzz.snapx",
-  "appName": "SnapX",
+  "appId": "com.snapai.app",
+  "appName": "SnapAI",
   "webDir": "src",
-  "bundledWebRuntime": false
+  "server": {
+    "androidScheme": "https"
+  }
 }
