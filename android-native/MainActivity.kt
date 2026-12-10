@@ -1,65 +1,51 @@
 package com.example.myapplication
 
-import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
-import android.view.animation.OvershootInterpolator
+import android.widget.BaseAdapter
 import android.widget.FrameLayout
 import android.widget.GridView
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import android.widget.BaseAdapter
-import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.VideoView
+import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        showSplashAnimation()
+        showVideoAnimation()
     }
 
-    private fun showSplashAnimation() {
+    private fun showVideoAnimation() {
         val root = FrameLayout(this)
         root.setBackgroundColor(Color.BLACK)
 
-        val splash = TextView(this)
-        splash.text = "GAME SPACE"
-        splash.setTextColor(Color.WHITE)
-        splash.textSize = 34f
-        splash.typeface = Typeface.DEFAULT_BOLD
-        splash.gravity = Gravity.CENTER
-        splash.layoutParams = FrameLayout.LayoutParams(
+        val videoView = VideoView(this)
+        videoView.layoutParams = FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         )
 
-        root.addView(splash)
+        val uri = Uri.parse("android.resource://$packageName/${R.raw.lv_0_20261210172556}")
+        videoView.setVideoURI(uri)
+        videoView.setOnPreparedListener { it.isLooping = false }
+        videoView.setOnCompletionListener { showGameList() }
+        videoView.setOnErrorListener { _, _, _ ->
+            showGameList()
+            true
+        }
+
+        root.addView(videoView)
         setContentView(root)
-
-        splash.scaleX = 0.5f
-        splash.scaleY = 0.5f
-        splash.alpha = 0f
-
-        splash.animate()
-            .scaleX(1f)
-            .scaleY(1f)
-            .alpha(1f)
-            .setDuration(900)
-            .setInterpolator(OvershootInterpolator())
-            .withEndAction {
-                Handler(Looper.getMainLooper()).postDelayed({
-                    showGameList()
-                }, 600)
-            }
-            .start()
+        videoView.start()
     }
 
     private fun showGameList() {
@@ -67,7 +53,7 @@ class MainActivity : AppCompatActivity() {
         val apps = pm.getInstalledApplications(0).filter {
             it.category == ApplicationInfo.CATEGORY_GAME &&
             pm.getLaunchIntentForPackage(it.packageName) != null
-        }.sortedBy { pm.getApplicationLabel(it).toString().lowercase() }
+        }.sortedBy { pm.getApplicationLabel(it).toString() }
 
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
