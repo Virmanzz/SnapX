@@ -1,6 +1,6 @@
 {
-  "appId": "com.snapai.app",
-  "appName": "SnapAI",
+  "appId": "com.snapspace.app",
+  "appName": "SnapSPACE",
   "webDir": "src",
   "server": {
     "androidScheme": "https"
