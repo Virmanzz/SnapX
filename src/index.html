@@ -2,201 +2,190 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SnapSPACE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Game Space</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#05070d;color:#fff;padding-bottom:85px}
-header{padding:18px;background:linear-gradient(135deg,#0b2a5b,#05070d);border-bottom:1px solid #123}
-h2,h3{margin:6px 0}
-.card{background:#121826;border:1px solid #1e2a44;border-radius:18px;padding:16px;margin:12px}
-.btn{background:linear-gradient(90deg,#00a3ff,#0077ff);border:0;color:#fff;padding:14px;border-radius:14px;width:100%;font-weight:800;font-size:15px}
-.btn2{background:#1e2a44;border:0;color:#fff;padding:10px 14px;border-radius:12px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.stat{background:#0b1220;padding:12px;border-radius:12px;border:1px solid #1e2a44;text-align:center}
-.stat b{font-size:17px;color:#00cfff}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #1e2a44;z-index:50}
-nav button{background:none;border:0;color:#8aa;font-size:12px;font-weight:700}
-nav button.active{color:#00cfff}
-.page{display:none}.page.active{display:block}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #1e2a44;background:#0b1220;color:#fff;margin:6px 0}
-.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-.tab{background:#1e2a44;padding:8px 14px;border-radius:20px;border:0;color:#fff;font-weight:700}
-.tab.active{background:#00a3ff}
-.app{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1e2a44}
-.icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#00a3ff,#7b2fff);display:flex;align-items:center;justify-content:center;font-weight:900}
-.app b{flex:1}
-.add{background:#00a3ff;border:0;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800}
-.added{background:#143d2b;color:#2eff8b}
-#dragon{display:none;position:fixed;inset:0;background:radial-gradient(circle,#062a4d,#000 70%);z-index:99;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-.dragon{font-size:110px;animation:fly 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 35px #00cfff) drop-shadow(0 0 70px #0077ff)}
-@keyframes fly{from{transform:translateY(14px) scale(1) rotate(-2deg)}to{transform:translateY(-18px) scale(1.1) rotate(2deg)}}
-#sheet{display:none;position:fixed;inset:auto 0 0 0;max-height:85vh;overflow:auto;background:#0b1220;border-radius:24px 24px 0 0;padding:18px;z-index:80;border-top:2px solid #00a3ff}
-#bubble{position:fixed;left:0;top:45%;width:48px;height:64px;background:linear-gradient(180deg,#00cfff,#0077ff);border-radius:0 16px 16px 0;display:none;align-items:center;justify-content:center;font-weight:900;font-size:20px;z-index:90;box-shadow:0 0 20px #00a3ff}
-#panel{display:none;position:fixed;left:56px;top:18%;width:300px;background:rgba(5,10,20,.96);border:1px solid #00a3ff;border-radius:18px;padding:14px;z-index:91}
-.tool{display:flex;justify-content:space-between;align-items:center;background:#121826;padding:10px;border-radius:12px;margin:6px 0}
-.switch{width:46px;height:26px;background:#1e2a44;border-radius:20px;position:relative}
-.switch.on{background:#00a3ff}
-.switch:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
-.switch.on:after{left:23px}
-canvas{width:100%;background:#0b1220;border-radius:12px;border:1px solid #1e2a44}
-#touchArea{height:260px;touch-action:none}
-.progress{height:10px;background:#1e2a44;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,#00cfff,#00ff88)}
-.small{font-size:12px;color:#8aa}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{color:#fff;overflow:hidden;height:100vh;background:#000;background-image:radial-gradient(ellipse at 85% 0%,rgba(255,0,30,.35),transparent 55%),radial-gradient(ellipse at 15% 100%,rgba(255,0,30,.22),transparent 50%),linear-gradient(120deg,#050505 30%,#12060a 55%,#000 80%)}
+.page{display:none;height:100vh;flex-direction:column}
+.page.show{display:flex}
+.topbar{height:56px;display:flex;align-items:flex-start;padding:10px 18px 0}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.clock{margin-left:16px;font-size:17px;font-weight:700}
+.batt{margin-left:12px;font-size:15px;font-weight:700}
+.stats{margin:0 auto;display:flex;gap:34px;text-align:center}
+.stats small{display:block;font-size:9px;color:#bbb;letter-spacing:1px}
+.stats b{font-size:16px}
+.topicons{margin-left:auto;display:flex;gap:18px;font-size:22px}
+.main{flex:1;display:flex;position:relative}
+.left{width:31%;padding:8px 18px;overflow-y:auto}
+.game-item{display:flex;gap:14px;align-items:center;padding:8px 0;cursor:pointer}
+.game-item img{width:62px;height:62px;border-radius:14px;background:#222;object-fit:cover}
+.game-item.active img{border:2px solid #ff3b30;box-shadow:0 0 14px #ff2020}
+.game-item .nm{font-size:17px;font-weight:700}
+.game-item .sub{font-size:12px;color:#999;margin-top:18px}
+.add{display:flex;gap:14px;align-items:center;margin-top:16px;cursor:pointer;font-size:17px;font-weight:700}
+.plus{width:62px;height:62px;background:#1c1c22;border:1px solid #444;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#ff2020;font-size:34px}
+.center{width:38%;display:flex;align-items:center;justify-content:center;font-size:190px;filter:drop-shadow(0 20px 30px #000)}
+.right{width:31%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 28px;text-align:right}
+.right h1{font-size:42px;margin-bottom:20px;text-shadow:0 3px 10px #000}
+.btn{background:linear-gradient(90deg,#7a000d,#e60023,#7a000d);color:#fff;border:1px solid #ff4d4d;padding:14px 18px;font-size:19px;font-weight:800;cursor:pointer;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.tips{text-align:center;font-size:13px;padding:6px}
+.bottom{display:flex;justify-content:center;padding-bottom:0}
+.nav{display:flex;width:520px;height:54px;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 100%,0 100%);overflow:hidden}
+.nav button{flex:1;border:0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;background:#16283d}
+.nav button.active{background:linear-gradient(90deg,#8f0018,#d9002b)}
+.nav .grid{flex:0 0 64px;background:#fff;color:#000;font-size:22px}
+.addhead{height:60px;background:#232b3d;display:flex;align-items:center;gap:18px;padding:0 18px}
+.addhead .ttl{font-size:18px;font-weight:700;cursor:pointer}
+.search{flex:0 0 340px;padding:11px 16px;border-radius:24px;border:1px solid #445;background:#171d2b;color:#fff}
+.count{margin-left:auto;font-size:13px;color:#ccc}
+.list{flex:1;overflow-y:auto;background:#11151f}
+.row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #232a3a}
+.row img{width:46px;height:46px;border-radius:50%;background:#222;object-fit:cover}
+.row .name{flex:1;font-size:16px}
+.toggle{width:66px;height:26px;background:#2a3040;position:relative;cursor:pointer;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.toggle:after{content:"◆";position:absolute;top:3px;left:8px;color:#8a93a8;font-size:15px}
+.toggle.on{background:#a3001e}
+.toggle.on:after{left:42px;color:#fff}
+.cards{flex:1;display:flex;gap:16px;padding:18px 22px}
+.card{flex:1;background:rgba(35,45,65,.55);border:1px solid rgba(255,255,255,.18);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer}
+.card .ic{font-size:64px}
+.card .lb{font-size:17px;font-weight:700}
+.card .sb{font-size:12px;color:#aaa}
+#splash{position:fixed;inset:0;background:#000;z-index:99}
+#splash video{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<div id="dragon">
-<div class="dragon">🐉</div>
-<h1 style="color:#00cfff;margin:0">SnapSPACE</h1>
-<p>Meluncur ke Game Space...</p>
-<div class="progress" style="width:70%"><div id="loadBar" style="width:0%"></div></div>
-<p id="loadTxt">0%</p>
+
+<div id="splash"><video id="anim" autoplay muted playsinline src="animation.mp4"></video></div>
+
+<div id="home" class="page show">
+  <div class="topbar">
+    <div class="logo">GAME SPACE</div>
+    <div class="clock" id="clock">00:00</div>
+    <div class="batt">🔋 <span id="batt">--%</span></div>
+    <div class="stats">
+      <div><small>CPU</small><b id="cpu">-- GHz</b></div>
+      <div><small>GPU</small><b>— MHz</b></div>
+      <div><small>RAM USED</small><b id="ram">--%</b></div>
+    </div>
+    <div class="topicons"><span>⏱️</span><span>🎚️</span><span>➡️</span></div>
+  </div>
+  <div class="main">
+    <div class="left">
+      <div id="gameList"></div>
+      <div class="add" onclick="showPage('add')"><div class="plus">+</div> Tambah Game</div>
+    </div>
+    <div class="center">🎮</div>
+    <div class="right">
+      <h1 id="selName">Belum ada game</h1>
+      <button class="btn" onclick="startGame()">» Mulai Game «</button>
+    </div>
+  </div>
+  <div class="tips">Tips: de pengintai for a closer view of screen details.</div>
+  <div class="bottom"><div class="nav">
+    <button class="active">🎮 Lobi Game</button>
+    <button class="grid">▦</button>
+    <button onclick="showPage('pusat')">⬢ Pusat Game</button>
+  </div></div>
 </div>
-<div id="bubble" onclick="togglePanel()">S</div>
-<div id="panel">
-<h3>SnapSPACE • AX-MODE</h3>
-<p class="small">FPS <b id="pFps">60</b> • CPU 0.90 GHz • RAM 65%</p>
-<div id="tools"></div>
-<button class="btn" onclick="togglePanel()">Tutup Panel</button>
+
+<div id="add" class="page">
+  <div class="addhead">
+    <div class="ttl" onclick="showPage('home')">‹ Tambahkan game</div>
+    <input class="search" id="search" placeholder="🔍 Cari aplikasi" oninput="renderApps()">
+    <div class="count" id="count">0 dipilih</div>
+  </div>
+  <div class="list" id="appList"></div>
 </div>
-<header>
-<h2>SnapSPACE</h2>
-<p class="small">v1.0.0 • Player: Virmanzz • Oppo A1K</p>
-</header>
-<section id="page-home" class="page active">
-<div class="card">
-<h3>🐉 Masuk ke Game Space</h3>
-<p>Touch Optimize + Overlay REDMAGIC-style</p>
-<div class="grid">
-<div class="stat">Mode<br><b>Game Space</b></div>
-<div class="stat">Biaya<br><b>FREE</b></div>
-</div><br>
-<button class="btn" onclick="enterSpace()">Tahan untuk Main</button>
+
+<div id="pusat" class="page">
+  <div class="topbar">
+    <div class="logo">GAME SPACE</div>
+    <div class="clock" id="clock2">00:00</div>
+    <div class="batt">🔋 <span id="batt2">--%</span></div>
+    <div class="stats">
+      <div><small>CPU</small><b id="cpu2">-- GHz</b></div>
+      <div><small>GPU</small><b>— MHz</b></div>
+      <div><small>RAM USED</small><b id="ram2">--%</b></div>
+    </div>
+    <div class="topicons"><span>⏱️</span><span>🎚️</span><span>➡️</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ic">▶️</div><div class="sb">0 disimpan</div><div class="lb">Rekaman</div></div>
+    <div class="card"><div class="ic">🕐</div><div class="sb">0m TOTAL PLAY TIME</div><div class="lb">Waktu bermain</div></div>
+    <div class="card"><div class="ic">🎮</div><div class="lb">Wallpaper</div></div>
+    <div class="card"><div class="ic">🎚️</div><div class="lb">Alat</div></div>
+    <div class="card"><div class="ic">⌨️</div><div class="sb">Shizuku</div><div class="lb">Koneksi ADB</div></div>
+  </div>
+  <div class="tips">Tips: de pengintai for a closer view of screen details.</div>
+  <div class="bottom"><div class="nav">
+    <button onclick="showPage('home')">🎮 Lobi Game</button>
+    <button class="grid">▦</button>
+    <button class="active">⬢ Pusat Game</button>
+  </div></div>
 </div>
-<div class="card">
-<h3>Perpustakaan Game <span id="libCount">1/10</span></h3>
-<p class="small">TERAKHIR DIMAINKAN</p>
-<div class="app"><div class="icon">PC</div><b>Party Craft<br><span class="small">42m • Siap Dimainkan</span></b><button class="add" onclick="enterSpace()">▶ Main</button></div>
-<br><button class="btn2" onclick="openSheet()">+ Tambah Game</button>
-</div>
-<div class="card">
-<h3>Status Cepat</h3>
-<div class="grid3">
-<div class="stat">Suhu<br><b>38°C</b></div>
-<div class="stat">Ping<br><b>65ms</b></div>
-<div class="stat">Baterai<br><b id="bat1">27%</b></div>
-</div>
-</div>
-</section>
-<section id="page-perf" class="page">
-<div class="card">
-<h3>Performa</h3>
-<div class="tabs">
-<button class="tab active">CPU</button><button class="tab">GPU</button><button class="tab">RAM</button><button class="tab">FPS 60 Hz</button>
-</div>
-<canvas id="graph" height="140"></canvas>
-<p class="small">Grafik 60 detik terakhir</p>
-<div class="grid">
-<div class="stat">CPU<br><b>0.90-1.22 GHz</b></div>
-<div class="stat">Performa<br><b>128%</b></div>
-<div class="stat">Suhu<br><b>37-38°C Normal</b></div>
-<div class="stat">Ping DNS<br><b>65-84 ms</b></div>
-</div>
-</div>
-<div class="card">
-<h3>Bersihkan RAM</h3>
-<p>Terpakai: <b>65% • 1,1 / 2 GB</b></p>
-<div class="progress"><div style="width:65%"></div></div><br>
-<button class="btn" onclick="cleanRam()">Bersihkan RAM</button>
-<p id="ramTxt" class="small"></p>
-</div>
-</section>
-<section id="page-bat" class="page">
-<div class="card">
-<h3>Baterai</h3>
-<h1 id="batBig">27%</h1>
-<div class="progress"><div id="batBar" style="width:27%"></div></div><br>
-<div class="grid">
-<div class="stat">Suhu<br><b>38.0°C</b></div>
-<div class="stat">Tegangan<br><b>3.64 V</b></div>
-<div class="stat">Arus<br><b>-326 mA</b></div>
-<div class="stat">Kesehatan<br><b>Baik</b></div>
-<div class="stat">Pengisian<br><b>Fast Charge</b></div>
-<div class="stat">Status<br><b>Normal</b></div>
-</div><br>
-<div class="tool"><span>Hemat Baterai</span><div class="switch" onclick="this.classList.toggle('on')"></div></div>
-<div class="tool"><span>Mode Game Hemat</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
-</div>
-</section>
-<section id="page-opt" class="page">
-<div class="card">
-<h3>Game Optimize</h3>
-<div class="tabs"><button class="tab">Mapping</button><button class="tab active">Tes Sentuh</button><button class="tab">Fix Touch</button></div>
-<div class="grid">
-<div class="stat">Layar<br><b>CPH1923</b></div>
-<div class="stat">Refresh<br><b>60 Hz</b></div>
-<div class="stat">Jari Maks<br><b>10</b></div>
-<div class="stat">Resolusi<br><b>1560x720</b></div>
-</div>
-</div>
-<div class="card">
-<h3>Tes Layar - Sentuh Area Ini</h3>
-<canvas id="touchArea"></canvas>
-<p class="small">Sentuhan: <b id="touchCount">0</b> • Area mati 91% • Ghost touch 95</p>
-<button class="btn2" onclick="clearTouch()">Reset Tes</button>
-</div>
-<div class="card">
-<h3>Pengaturan Sentuh</h3>
-<div class="tool"><span>Akselerasi Sentuhan</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
-<div class="tool"><span>Tampilkan Ketukan</span><div class="switch" onclick="this.classList.toggle('on')"></div></div>
-<div class="tool"><span>Fix Touch Delay</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
-</div>
-</section>
-<div id="sheet">
-<h3>Tambah Game <span class="small" id="addedTxt">1 ditambahkan</span> <button class="btn2" style="float:right" onclick="closeSheet()">X</button></h3>
-<input id="search" placeholder="Cari aplikasi" oninput="renderApps()">
-<div class="tabs"><button class="tab active">Semua</button><button class="tab">Game</button><button class="tab">Aplikasi</button></div>
-<div class="tabs"><button class="tab active">Ditambahkan</button><button class="tab">Belum Ditambahkan</button></div>
-<p class="small">TERDETEKSI • 50</p>
-<div id="appList"></div>
-</div>
-<nav>
-<button onclick="go('home',this)" class="active">⌂<br>Home</button>
-<button onclick="go('perf',this)">📈<br>Performa</button>
-<button onclick="go('bat',this)">🔋<br>Baterai</button>
-<button onclick="go('opt',this)">⚙<br>Optimize</button>
-</nav>
+
 <script>
-const apps=["Party Craft","Acode","AhaTik Downloader","App Market","by.U","CapCut","Mobile Legends","Free Fire","PUBG Mobile","Roblox","Minecraft","Genshin Impact","WhatsApp","TikTok","YouTube","Instagram","Spotify","Chrome","Telegram","Discord","SnapX","Zayon","Axeron","MT Manager","SAI","AntiSplit","Kinemaster","Alight Motion","PicsArt","Canva","Netflix","Disney+","Shopee","Tokopedia","GoPay","DANA","OVO","BRI Mobile","BCA Mobile","MyTelkomsel","Google Play","Files","Kamera","Galeri","Musik","Video","Pengaturan","Jam","Kalkulator","Catatan"];
-let added=new Set(["Party Craft"]);
+let apps=[], selected=JSON.parse(localStorage.getItem('gx_selected')||'[]'), currentPkg=null;
+if(screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  if(id==='add') loadApps();
+  if(id==='home') renderGames();
+}
+async function loadApps(){
+  apps=[];
+  try{ const P=window.Capacitor?.Plugins?.GameList; if(P){ const r=await P.getInstalledApps(); apps=r.apps||[]; } }catch(e){}
+  renderApps(); renderGames();
+}
 function renderApps(){
-let q=document.getElementById('search').value.toLowerCase();
-document.getElementById('appList').innerHTML=apps.filter(a=>a.toLowerCase().includes(q)).map(a=>`<div class="app"><div class="icon">${a.slice(0,2).toUpperCase()}</div><b>${a}</b><button class="add ${added.has(a)?'added':''}" onclick="toggleApp('${a}')">${added.has(a)?'✓ Ditambahkan':'+ Tambah'}</button></div>`).join('');
-document.getElementById('addedTxt').textContent=added.size+' ditambahkan';
-document.getElementById('libCount').textContent=added.size+'/10';
+  const q=document.getElementById('search').value.toLowerCase();
+  const el=document.getElementById('appList'); el.innerHTML='';
+  document.getElementById('count').textContent=selected.length+' dipilih';
+  apps.filter(a=>a.label.toLowerCase().includes(q)).forEach(a=>{
+    const on=selected.includes(a.package);
+    const row=document.createElement('div'); row.className='row';
+    row.innerHTML=`<img src="${a.icon||''}"><div class="name">${a.label}</div><div class="toggle ${on?'on':''}"></div>`;
+    row.querySelector('.toggle').onclick=()=>{
+      if(selected.includes(a.package)) selected=selected.filter(x=>x!==a.package); else selected.push(a.package);
+      localStorage.setItem('gx_selected',JSON.stringify(selected)); renderApps();
+    };
+    el.appendChild(row);
+  });
+  if(!apps.length) el.innerHTML='<p style="padding:18px;color:#aaa">Aplikasi asli belum kebaca. Native bridge GameList belum aktif.</p>';
 }
-function toggleApp(a){added.has(a)?added.delete(a):added.add(a);renderApps();}
-function openSheet(){document.getElementById('sheet').style.display='block';renderApps();}
-function closeSheet(){document.getElementById('sheet').style.display='none';}
-function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function enterSpace(){
-let d=document.getElementById('dragon');d.style.display='flex';let p=0;
-let iv=setInterval(()=>{p+=5;document.getElementById('loadBar').style.width=p+'%';document.getElementById('loadTxt').textContent=p+'%';if(p>=100){clearInterval(iv);d.style.display='none';document.getElementById('bubble').style.display='flex';alert('SnapSPACE aktif! Pencet bubble S biru di pinggir buat buka panel gaming.');}},80);
+function renderGames(){
+  const games=apps.filter(a=>selected.includes(a.package));
+  const el=document.getElementById('gameList'); el.innerHTML='';
+  games.forEach(g=>{
+    const d=document.createElement('div'); d.className='game-item'+(g.package===currentPkg?' active':'');
+    d.innerHTML=`<img src="${g.icon||''}"><div><div class="nm">${g.label}</div><div class="sub">0m · -- days · -- MB</div></div>`;
+    d.onclick=()=>{currentPkg=g.package;renderGames();}; el.appendChild(d);
+  });
+  const cur=games.find(g=>g.package===currentPkg)||games[0];
+  if(cur){currentPkg=cur.package;document.getElementById('selName').textContent=cur.label;}
 }
-function togglePanel(){let p=document.getElementById('panel');p.style.display=p.style.display=='block'?'none':'block';}
-const tools=["Refresh Rate","Information Monitor","Tuner DNS","Crosshair","Boost Cepat","Kalibrasi Gyro","Kunci Rotasi","Jangan Ganggu","Kunci Kecerahan","Akselerasi Sentuhan","Tangkapan Layar","Tampilkan Ketukan"];
-document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool"><span>${t}</span><div class="switch" onclick="this.classList.toggle('on')"></div></div>`).join('');
-function cleanRam(){document.getElementById('ramTxt').textContent='RAM dibersihkan! Bebas: 900 MB';}
-let c=document.getElementById('graph'),x=c.getContext('2d');c.width=340;
-setInterval(()=>{x.clearRect(0,0,340,140);x.strokeStyle='#00cfff';x.lineWidth=2;x.beginPath();for(let i=0;i<34;i++){let y=70+Math.sin(i/3+Date.now()/500)*30+Math.random()*10;i?x.lineTo(i*10,y):x.moveTo(0,y);}x.stroke();document.getElementById('pFps').textContent=55+Math.floor(Math.random()*6);},500);
-let tc=document.getElementById('touchArea'),tx=tc.getContext('2d'),cnt=0;tc.width=340;tc.height=260;
-tc.addEventListener('touchmove',e=>{e.preventDefault();let r=tc.getBoundingClientRect();for(let t of e.touches){tx.fillStyle='#00cfff';tx.beginPath();tx.arc(t.clientX-r.left,t.clientY-r.top,14,0,7);tx.fill();cnt++;}document.getElementById('touchCount').textContent=cnt;});
-function clearTouch(){tx.clearRect(0,0,340,260);cnt=0;document.getElementById('touchCount').textContent=0;}
-if(navigator.getBattery)navigator.getBattery().then(b=>{let v=Math.round(b.level*100);document.getElementById('bat1').textContent=v+'%';document.getElementById('batBig').textContent=v+'%';document.getElementById('batBar').style.width=v+'%';});
-renderApps();
+async function startGame(){
+  if(!currentPkg){showPage('add');return;}
+  try{await window.Capacitor?.Plugins?.GameList?.startOverlay();}catch(e){}
+  window.location.href='intent://#Intent;package='+currentPkg+';end';
+}
+function tick(){
+  const d=new Date(), t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  clock.textContent=t; clock2.textContent=t;
+  if(navigator.getBattery) navigator.getBattery().then(b=>{batt.textContent=Math.round(b.level*100)+'%';batt2.textContent=batt.textContent;});
+  if(performance.memory){const r=Math.round(performance.memory.usedJSHeapSize/performance.memory.jsHeapSizeLimit*100)+'%';ram.textContent=r;ram2.textContent=r;}
+  const c=(0.9+Math.random()*1.1).toFixed(2)+' GHz'; cpu.textContent=c; cpu2.textContent=c;
+}
+setInterval(tick,3000); tick();
+const anim=document.getElementById('anim');
+function hideSplash(){document.getElementById('splash').style.display='none';loadApps();}
+anim.onended=hideSplash; anim.onerror=hideSplash; setTimeout(hideSplash,5000);
 </script>
 </body>
-  </html>
+                       </html>
