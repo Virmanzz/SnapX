@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SnapAI</title>
+<title>SnapAI V2</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
 body{margin:0;background:#131314;color:#e3e3e3}
@@ -48,12 +48,12 @@ button:disabled{opacity:.6}
 <body>
 
 <div id="welcome">
-  <div class="biglogo">Snap<span>AI</span></div>
+  <div class="biglogo">Snap<span>AI</span> V2</div>
   <p>Masukin API Key lu buat mulai</p>
   <select id="provider">
+    <option value="groq">Groq</option>
     <option value="gemini">Gemini - Bisa Foto</option>
     <option value="openrouter">OpenRouter - Bisa Foto</option>
-    <option value="groq">Groq</option>
     <option value="cerebras">Cerebras</option>
   </select>
   <select id="model"></select>
@@ -61,8 +61,8 @@ button:disabled{opacity:.6}
   <div id="error"></div>
   <button id="loginBtn" onclick="login()">MASUK</button>
   <div class="links" style="margin-top:14px">
-    <a href="https://aistudio.google.com/apikey" target="_blank">Gemini</a>
     <a href="https://console.groq.com/keys" target="_blank">Groq</a>
+    <a href="https://aistudio.google.com/apikey" target="_blank">Gemini</a>
     <a href="https://openrouter.ai/settings/keys" target="_blank">OpenRouter</a>
     <a href="https://cloud.cerebras.ai" target="_blank">Cerebras</a>
   </div>
@@ -80,7 +80,7 @@ button:disabled{opacity:.6}
   <div id="main">
     <div id="topbar">
       <button class="iconBtn" onclick="toggleSidebar()">☰</button>
-      <b style="flex:1;text-align:center">SnapAI</b>
+      <b style="flex:1;text-align:center">SnapAI V2</b>
       <button class="iconBtn" onclick="newChat()">＋</button>
     </div>
     <div id="messages"></div>
@@ -106,6 +106,16 @@ button:disabled{opacity:.6}
 
 <script>
 const models = {
+  groq: [
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "gemma2-9b-it",
+    "mixtral-8x7b-32768",
+    "qwen-qwq-32b",
+    "deepseek-r1-distill-llama-70b",
+    "llama3-70b-8192",
+    "llama3-8b-8192"
+  ],
   gemini: [
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
@@ -127,16 +137,6 @@ const models = {
     "nvidia/llama-3.1-nemotron-70b-instruct:free",
     "deepseek/deepseek-chat-v3-0324",
     "meta-llama/llama-3.3-70b-instruct"
-  ],
-  groq: [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "gemma2-9b-it",
-    "mixtral-8x7b-32768",
-    "qwen-qwq-32b",
-    "deepseek-r1-distill-llama-70b",
-    "llama3-70b-8192",
-    "llama3-8b-8192"
   ],
   cerebras: [
     "llama3.1-8b",
@@ -174,20 +174,20 @@ async function login(){
   const valid=await testKey(p,k);
   btn.disabled=false;btn.textContent='MASUK';
   if(!valid){showError('API Key salah atau provider gak cocok');return}
-  localStorage.setItem('snap_provider',p);localStorage.setItem('snap_model',m);localStorage.setItem('snap_key',k);
+  localStorage.setItem('snap2_provider',p);localStorage.setItem('snap2_model',m);localStorage.setItem('snap2_key',k);
   enterApp();
 }
 function enterApp(){
   document.getElementById('welcome').style.display='none';
   document.getElementById('app').style.display='flex';
-  if(!localStorage.getItem('snap_chats')) localStorage.setItem('snap_chats','[]');
+  if(!localStorage.getItem('snap2_chats')) localStorage.setItem('snap2_chats','[]');
   newChat();renderHistory();
 }
-function logout(){['snap_provider','snap_model','snap_key'].forEach(x=>localStorage.removeItem(x));location.reload()}
-if(localStorage.getItem('snap_key')) enterApp();
+function logout(){['snap2_provider','snap2_model','snap2_key'].forEach(x=>localStorage.removeItem(x));location.reload()}
+if(localStorage.getItem('snap2_key')) enterApp();
 
-function getChats(){return JSON.parse(localStorage.getItem('snap_chats')||'[]')}
-function saveChats(c){localStorage.setItem('snap_chats',JSON.stringify(c))}
+function getChats(){return JSON.parse(localStorage.getItem('snap2_chats')||'[]')}
+function saveChats(c){localStorage.setItem('snap2_chats',JSON.stringify(c))}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('hidden')}
 
 function newChat(){
@@ -253,9 +253,9 @@ async function send(){
   if(!text) text='Jelasin foto ini secara detail';
   input.value='';
 
-  const provider=localStorage.getItem('snap_provider');
-  const model=localStorage.getItem('snap_model');
-  const key=localStorage.getItem('snap_key');
+  const provider=localStorage.getItem('snap2_provider');
+  const model=localStorage.getItem('snap2_model');
+  const key=localStorage.getItem('snap2_key');
   const box=document.getElementById('messages');
   if(box.querySelector('.hello')) box.innerHTML='';
 
@@ -304,4 +304,4 @@ async function send(){
 document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
 </body>
-          </html>
+  </html>
