@@ -1,6 +1,7 @@
 package com.example.myapplication
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.graphics.Color
@@ -12,7 +13,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.Button
-import android.widget.FrameLayout
 import android.widget.GridView
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -28,31 +28,32 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        showVideoAnimation()
+        showSplashAnimation()
     }
 
-    private fun showVideoAnimation() {
-        val root = FrameLayout(this)
-        root.setBackgroundColor(Color.BLACK)
+    private fun showSplashAnimation() {
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.gravity = Gravity.CENTER
+        layout.setBackgroundColor(Color.BLACK)
 
-        val videoView = VideoView(this)
-        videoView.layoutParams = FrameLayout.LayoutParams(
+        val video = VideoView(this)
+        video.layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         )
 
         val uri = Uri.parse("android.resource://$packageName/${R.raw.lv_0_20261210172556}")
-        videoView.setVideoURI(uri)
-        videoView.setOnPreparedListener { it.isLooping = false }
-        videoView.setOnCompletionListener { showGameList() }
-        videoView.setOnErrorListener { _, _, _ ->
+        video.setVideoURI(uri)
+        video.setOnCompletionListener { showGameList() }
+        video.setOnErrorListener { _, _, _ ->
             showGameList()
             true
         }
 
-        root.addView(videoView)
-        setContentView(root)
-        videoView.start()
+        layout.addView(video)
+        setContentView(layout)
+        video.start()
     }
 
     private fun showGameList() {
@@ -69,7 +70,7 @@ class MainActivity : AppCompatActivity() {
 
         val leftLayout = LinearLayout(this)
         leftLayout.orientation = LinearLayout.VERTICAL
-        leftLayout.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+        leftLayout.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.4f)
         leftLayout.setPadding(30, 30, 30, 30)
 
         val title = TextView(this)
@@ -80,7 +81,7 @@ class MainActivity : AppCompatActivity() {
         leftLayout.addView(title)
 
         val grid = GridView(this)
-        grid.numColumns = 2
+        grid.numColumns = 3
         grid.verticalSpacing = 20
         grid.horizontalSpacing = 20
         grid.setPadding(0, 30, 0, 30)
@@ -97,6 +98,7 @@ class MainActivity : AppCompatActivity() {
                 val item = LinearLayout(this@MainActivity)
                 item.orientation = LinearLayout.VERTICAL
                 item.gravity = Gravity.CENTER
+                item.setPadding(10, 10, 10, 10)
 
                 val icon = ImageView(this@MainActivity)
                 icon.setImageDrawable(pm.getApplicationIcon(app))
@@ -121,12 +123,17 @@ class MainActivity : AppCompatActivity() {
         rightLayout.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
         rightLayout.setPadding(30, 30, 30, 30)
 
+        val selectedIcon = ImageView(this)
+        selectedIcon.layoutParams = LinearLayout.LayoutParams(180, 180)
+        rightLayout.addView(selectedIcon)
+
         val selectedName = TextView(this)
         selectedName.text = "Pilih Game"
         selectedName.setTextColor(Color.WHITE)
         selectedName.textSize = 28f
         selectedName.typeface = Typeface.DEFAULT_BOLD
         selectedName.gravity = Gravity.CENTER
+        selectedName.setPadding(0, 20, 0, 20)
         rightLayout.addView(selectedName)
 
         val startButton = Button(this)
@@ -135,7 +142,12 @@ class MainActivity : AppCompatActivity() {
             val pkg = selectedPackage
             if (pkg != null) {
                 val intent = pm.getLaunchIntentForPackage(pkg)
-                if (intent != null) startActivity(intent)
+                if (intent != null) {
+                    try { startService(Intent(this, OverlayService::class.java)) } catch (e: Exception) {}
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(this, "Game tidak bisa dibuka", Toast.LENGTH_SHORT).show()
+                }
             } else {
                 Toast.makeText(this, "Pilih game dulu", Toast.LENGTH_SHORT).show()
             }
@@ -146,6 +158,24 @@ class MainActivity : AppCompatActivity() {
             val app = addedApps[position]
             selectedPackage = app.packageName
             selectedName.text = pm.getApplicationLabel(app).toString()
+            selectedIcon.setImageDrawable(pm.getApplicationIcon(app))
+        }
+
+        grid.setOnItemLongClickListener { _, _, position, _ ->
+            val app = addedApps[position]
+            AlertDialog.Builder(this)
+                .setTitle("Hapus Game")
+                .setMessage("Hapus " + pm.getApplicationLabel(app) + " dari Game Space?")
+                .setPositiveButton("Hapus") { _, _ ->
+                    val newSet = prefs.getStringSet("added_games", emptySet())?.toMutableSet() ?: mutableSetOf()
+                    newSet.remove(app.packageName)
+                    prefs.edit().putStringSet("added_games", newSet).apply()
+                    selectedPackage = null
+                    showGameList()
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+            true
         }
 
         val addButton = Button(this)
@@ -153,7 +183,8 @@ class MainActivity : AppCompatActivity() {
         addButton.setOnClickListener {
             val allApps = pm.getInstalledApplications(0).filter {
                 pm.getLaunchIntentForPackage(it.packageName) != null &&
-                it.flags and ApplicationInfo.FLAG_SYSTEM == 0
+                it.flags and ApplicationInfo.FLAG_SYSTEM == 0 &&
+                it.packageName != packageName
             }.sortedBy { pm.getApplicationLabel(it).toString() }
 
             val names = allApps.map { pm.getApplicationLabel(it).toString() }.toTypedArray()
@@ -170,6 +201,7 @@ class MainActivity : AppCompatActivity() {
                 .setNegativeButton("Batal", null)
                 .show()
         }
+        leftLayout.addView(grid)
         leftLayout.addView(addButton)
 
         root.addView(leftLayout)
