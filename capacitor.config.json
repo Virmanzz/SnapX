@@ -1,6 +1,6 @@
 {
   "appId": "com.snapspace.app",
-  "appName": "SnapSPACE",
+  "appName": "Game Space",
   "webDir": "src",
   "server": {
     "androidScheme": "https"
