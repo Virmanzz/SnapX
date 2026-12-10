@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SnapAI V3</title>
+<title>SnapAI V4</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{margin:0;background:#ffffff;color:#1f1f1f}
@@ -19,7 +19,6 @@ button:disabled{opacity:.6}
 #topbar{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#ffffff}
 .iconBtn{width:40px;height:40px;background:none;color:#1f1f1f;font-size:22px;padding:6px;border-radius:50%}
 #title{flex:1;text-align:center;font-size:20px;font-weight:600}
-#avatar{width:36px;height:36px;border-radius:50%;background:#4285f4;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 #messages{flex:1;overflow-y:auto;padding:20px 16px;max-width:800px;width:100%;margin:0 auto;background:#ffffff}
 .helloSmall{font-size:20px;margin:20px 0 4px}
 .hello{font-size:32px;line-height:1.25;margin:0 0 24px;font-weight:600}
@@ -29,7 +28,7 @@ button:disabled{opacity:.6}
 .msg img{max-width:240px;border-radius:12px;display:block;margin-bottom:8px}
 .actions{display:flex;gap:18px;padding:8px 0 16px;font-size:18px;color:#444}
 .actions span{cursor:pointer}
-.spark{color:#4285f4;font-size:22px;margin:8px 0}
+.spark{color:#f9ab00;font-size:22px;margin:8px 0}
 .disclaimer{font-size:13px;color:#444;margin-top:8px}
 #preview{display:none;padding:8px 16px;background:#fff}
 #preview img{height:70px;border-radius:12px}
@@ -57,7 +56,8 @@ button:disabled{opacity:.6}
 <body>
 
 <div id="welcome">
-  <div class="biglogo">Snap<span>AI</span> V3</div>
+  <div style="font-size:28px;margin-bottom:8px">Hai 👋</div>
+  <div class="biglogo">Snap<span>AI</span> V4</div>
   <p>Masukin API Key lu buat mulai</p>
   <select id="provider">
     <option value="groq">Groq</option>
@@ -81,14 +81,13 @@ button:disabled{opacity:.6}
   <div id="topbar">
     <button class="iconBtn" onclick="toggleSidebar(true)">☰</button>
     <div id="title">SnapAI</div>
-    <div id="avatar">S</div>
   </div>
   <div id="messages"></div>
   <div id="preview"><img id="previewImg"><button onclick="clearImage()" style="width:auto;padding:6px 12px;margin-left:8px;background:#eee;color:#000">Hapus foto</button></div>
   <div id="inputbar">
     <input id="text" placeholder="Minta SnapAI">
     <div id="inputrow">
-      <button class="iconBtn" onclick="openSheet()">＋</button>
+      <button class="iconBtn" id="attachBtn" onclick="openSheet()">＋</button>
       <button class="pill" id="modelPill" onclick="cycleModel()">Otomatis</button>
       <button class="iconBtn" onclick="voiceInput()">🎤</button>
       <button class="sendBtn" id="sendBtn" onclick="send()">➤</button>
@@ -122,27 +121,52 @@ const providerEl=document.getElementById('provider'),modelEl=document.getElement
 function updateModels(){modelEl.innerHTML=models[providerEl.value].map(m=>`<option>${m}</option>`).join('')}
 providerEl.onchange=updateModels;updateModels();
 function showError(m){errorEl.style.display='block';errorEl.textContent='Kode Error: '+m}
-async function testKey(p,k){try{let r;if(p==='gemini')r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));if(p==='groq')r=await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:'Bearer '+k}});if(p==='openrouter')r=await fetch('https://openrouter.ai/api/v1/auth/key',{headers:{Authorization:'Bearer '+k}});if(p==='cerebras')r=await fetch('https://api.cerebras.ai/v1/models',{headers:{Authorization:'Bearer '+k}});return r.ok}catch(e){return false}}
+async function testKey(p,k){
+  try{
+    let r;
+    if(p==='gemini') r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));
+    else{
+      let url='';
+      if(p==='groq') url='https://api.groq.com/openai/v1/chat/completions';
+      if(p==='openrouter') url='https://openrouter.ai/api/v1/chat/completions';
+      if(p==='cerebras') url='https://api.cerebras.ai/v1/chat/completions';
+      const testModel=models[p][0];
+      r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:testModel,messages:[{role:'user',content:'hi'}],max_tokens:1})});
+    }
+    return r.ok;
+  }catch(e){return false}
+}
 async function login(){errorEl.style.display='none';const p=providerEl.value,m=modelEl.value,k=document.getElementById('apikey').value.trim();if(!k){showError('API Key masih kosong bre');return}const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Mengecek key...';const valid=await testKey(p,k);btn.disabled=false;btn.textContent='MASUK';if(!valid){showError('API Key salah atau provider gak cocok');return}localStorage.setItem('snap2_provider',p);localStorage.setItem('snap2_model',m);localStorage.setItem('snap2_key',k);enterApp()}
-function enterApp(){document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('modelPill').textContent=localStorage.getItem('snap2_model')||'Otomatis';if(!localStorage.getItem('snap2_chats'))localStorage.setItem('snap2_chats','[]');const chats=getChats();if(chats.length>0){openChat(chats[0].id)}else{newChat()}renderHistory()}
+function enterApp(){document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('modelPill').textContent=localStorage.getItem('snap2_model')||'Otomatis';if(!localStorage.getItem('snap2_chats'))localStorage.setItem('snap2_chats','[]');const chats=getChats();if(chats.length>0){openChat(chats[0].id)}else{newChat()}renderHistory();updatePhotoLock()}
 function logout(){['snap2_provider','snap2_model','snap2_key'].forEach(x=>localStorage.removeItem(x));location.reload()}
 if(localStorage.getItem('snap2_key'))enterApp();
-function cycleModel(){const p=localStorage.getItem('snap2_provider');const list=models[p];let i=list.indexOf(localStorage.getItem('snap2_model'));i=(i+1)%list.length;localStorage.setItem('snap2_model',list[i]);document.getElementById('modelPill').textContent=list[i]}
+function cycleModel(){const p=localStorage.getItem('snap2_provider');const list=models[p];let i=list.indexOf(localStorage.getItem('snap2_model'));i=(i+1)%list.length;localStorage.setItem('snap2_model',list[i]);document.getElementById('modelPill').textContent=list[i];updatePhotoLock()}
+function updatePhotoLock(){
+  const p=localStorage.getItem('snap2_provider');
+  const canPhoto=(p==='gemini'||p==='openrouter');
+  const btn=document.getElementById('attachBtn');
+  if(!btn)return;
+  btn.textContent=canPhoto?'＋':'🔒';
+  btn.style.opacity=canPhoto?'1':'0.5';
+}
 function getChats(){return JSON.parse(localStorage.getItem('snap2_chats')||'[]')}
 function saveChats(c){localStorage.setItem('snap2_chats',JSON.stringify(c))}
 function toggleSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('overlay').style.display=open?'block':'none'}
 function newChat(){
-  // Chat lama udah otomatis kesimpen tiap kirim pesan lewat saveMsg, jadi di sini tinggal bikin ID baru dan langsung pindah
   currentChatId=Date.now().toString();
-  document.getElementById('messages').innerHTML=`<div class="helloSmall">Halo Anil</div><div class="hello">Sebaiknya kita mulai dari mana?</div><span class="chip" onclick="quick('Jelasin foto ini secara detail')">🖼️ Jelasin foto</span><span class="chip" onclick="quick('Tulis apa saja tentang AI')">Tulis apa saja</span><span class="chip" onclick="quick('Kembangkan ide bisnis kopi')">Kembangkan ide</span>`;
+  document.getElementById('messages').innerHTML=`<div class="helloSmall">Hai 👋</div><div class="hello">Sebaiknya kita mulai dari mana?</div><span class="chip" onclick="quick('Jelasin foto ini secara detail')">🖼️ Jelasin foto</span><span class="chip" onclick="quick('Tulis apa saja tentang AI')">Tulis apa saja</span><span class="chip" onclick="quick('Kembangkan ide bisnis kopi')">Kembangkan ide</span>`;
   renderHistory();
 }
 function quick(t){document.getElementById('text').value=t;send()}
 function renderHistory(){const q=document.getElementById('search').value.toLowerCase();const chats=getChats().filter(c=>c.title.toLowerCase().includes(q));document.getElementById('history').innerHTML=chats.map(c=>`<div class="histItem ${c.id===currentChatId?'active':''}" onclick="openChat('${c.id}');toggleSidebar(false)"><span>${c.title.slice(0,32)}</span><span onclick="event.stopPropagation();deleteChat('${c.id}')">🗑️</span></div>`).join('')||'<div style="color:#777;padding:10px">Belum ada percakapan</div>'}
-function openChat(id){currentChatId=id;const c=getChats().find(x=>x.id===id);if(!c)return;document.getElementById('messages').innerHTML=c.messages.map(m=>m.role==='user'?`<div class="msg user">${m.img?`<img src="${m.img}">`:''}${m.text}</div>`:`<div class="spark">✦</div><div class="msg">${m.text}</div>`).join('');renderHistory()}
+function openChat(id){currentChatId=id;const c=getChats().find(x=>x.id===id);if(!c)return;document.getElementById('messages').innerHTML=c.messages.map(m=>m.role==='user'?`<div class="msg user">${m.img?`<img src="${m.img}">`:''}${m.text}</div>`:`<div class="spark">⚡</div><div class="msg">${m.text}</div>`).join('');renderHistory()}
 function deleteChat(id){saveChats(getChats().filter(c=>c.id!==id));if(id===currentChatId)newChat();renderHistory()}
 function saveMsg(role,text,img){let chats=getChats();let c=chats.find(x=>x.id===currentChatId);if(!c){c={id:currentChatId,title:text||'Foto',messages:[]};chats.unshift(c)}c.messages.push({role,text,img});saveChats(chats);renderHistory()}
-function openSheet(){document.getElementById('sheet').style.display='block'}
+function openSheet(){
+  const p=localStorage.getItem('snap2_provider');
+  if(p!=='gemini'&&p!=='openrouter'){alert('🔒 Provider ini gak bisa foto wok. Ganti ke Gemini / OpenRouter dulu.');return}
+  document.getElementById('sheet').style.display='block';
+}
 function closeSheet(){document.getElementById('sheet').style.display='none'}
 function pickImage(type){closeSheet();const inp=document.getElementById('fileInput');if(type==='camera')inp.setAttribute('capture','environment');else inp.removeAttribute('capture');inp.click()}
 document.getElementById('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{attachedImage={dataUrl:reader.result,base64:reader.result.split(',')[1],mime:f.type};document.getElementById('preview').style.display='block';document.getElementById('previewImg').src=reader.result};reader.readAsDataURL(f)};
@@ -153,11 +177,11 @@ async function send(regenText){
   const input=document.getElementById('text');let text=regenText||input.value.trim();if(!text&&!attachedImage)return;if(!text)text='Jelasin foto ini secara detail';lastPrompt=text;input.value='';document.getElementById('sendBtn').classList.remove('active');
   const provider=localStorage.getItem('snap2_provider'),model=localStorage.getItem('snap2_model'),key=localStorage.getItem('snap2_key');const box=document.getElementById('messages');if(box.querySelector('.hello'))box.innerHTML='';
   const imgUrl=attachedImage?attachedImage.dataUrl:null;if(!regenText){box.innerHTML+=`<div class="msg user">${imgUrl?`<img src="${imgUrl}">`:''}${text}</div>`;saveMsg('user',text,imgUrl)}
-  const wrap=document.createElement('div');wrap.innerHTML=`<div class="spark">✦</div>`;const aiDiv=document.createElement('div');aiDiv.className='msg';aiDiv.textContent='...';wrap.appendChild(aiDiv);box.appendChild(wrap);box.scrollTop=box.scrollHeight;
+  const wrap=document.createElement('div');wrap.innerHTML=`<div class="spark">⚡</div>`;const aiDiv=document.createElement('div');aiDiv.className='msg';aiDiv.textContent='...';wrap.appendChild(aiDiv);box.appendChild(wrap);box.scrollTop=box.scrollHeight;
   const imgToSend=attachedImage;clearImage();
   try{
-    if(provider==='gemini'){const parts=[{text}];if(imgToSend)parts.push({inlineData:{mimeType:imgToSend.mime,data:imgToSend.base64}});const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}]})});if(!r.ok)throw new Error('Key ditolak server');const d=await r.json();aiDiv.textContent=d.candidates?.[0]?.content?.parts?.[0]?.text||'No response'}
-    else{let url='';if(provider==='groq')url='https://api.groq.com/openai/v1/chat/completions';if(provider==='openrouter')url='https://openrouter.ai/api/v1/chat/completions';if(provider==='cerebras')url='https://api.cerebras.ai/v1/chat/completions';let content=text;if(imgToSend&&provider==='openrouter')content=[{type:'text',text},{type:'image_url',image_url:{url:imgToSend.dataUrl}}];else if(imgToSend){aiDiv.textContent='Kode Error: Provider ini gak bisa baca foto bre, ganti ke Gemini / OpenRouter dulu.';return}const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'user',content}]})});if(!r.ok)throw new Error('Key ditolak server');const d=await r.json();aiDiv.textContent=d.choices?.[0]?.message?.content||'No response'}
+    if(provider==='gemini'){const parts=[{text}];if(imgToSend)parts.push({inlineData:{mimeType:imgToSend.mime,data:imgToSend.base64}});const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}]})});if(!r.ok){const e=await r.text();throw new Error(r.status+': '+e.slice(0,250))}const d=await r.json();aiDiv.textContent=d.candidates?.[0]?.content?.parts?.[0]?.text||'No response'}
+    else{let url='';if(provider==='groq')url='https://api.groq.com/openai/v1/chat/completions';if(provider==='openrouter')url='https://openrouter.ai/api/v1/chat/completions';if(provider==='cerebras')url='https://api.cerebras.ai/v1/chat/completions';let content=text;if(imgToSend&&provider==='openrouter')content=[{type:'text',text},{type:'image_url',image_url:{url:imgToSend.dataUrl}}];else if(imgToSend){aiDiv.textContent='Kode Error: Provider ini gak bisa baca foto bre, ganti ke Gemini / OpenRouter dulu.';return}const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'user',content}]})});if(!r.ok){const e=await r.text();throw new Error(r.status+': '+e.slice(0,250))}const d=await r.json();aiDiv.textContent=d.choices?.[0]?.message?.content||'No response'}
     const act=document.createElement('div');act.className='actions';act.innerHTML=`<span onclick="send(lastPrompt)">↻</span><span onclick="navigator.clipboard.writeText(this.parentElement.previousElementSibling.textContent)">⧉</span><span onclick="speak(this.parentElement.previousElementSibling.textContent)" style="margin-left:auto">🔊</span>`;wrap.appendChild(act);
     const disc=document.createElement('div');disc.className='disclaimer';disc.textContent='SnapAI bukanlah manusia dan dapat melakukan kesalahan, jadi periksa kembali responsnya.';wrap.appendChild(disc);
     saveMsg('ai',aiDiv.textContent,null);
@@ -168,4 +192,4 @@ document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter
 document.getElementById('text').addEventListener('input',e=>{document.getElementById('sendBtn').classList.toggle('active',e.target.value.trim().length>0)});
 </script>
 </body>
-                                                               </html>
+    </html>
