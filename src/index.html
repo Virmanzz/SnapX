@@ -2,194 +2,201 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SnapAI V4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SnapSPACE</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{margin:0;background:#ffffff;color:#1f1f1f}
-#welcome{max-width:480px;margin:40px auto;padding:24px;text-align:center;background:#fff;border-radius:24px;box-shadow:0 2px 12px rgba(0,0,0,.08);border:1px solid #eee}
-.biglogo{font-size:42px;font-weight:800}
-.biglogo span{color:#4285f4}
-select,input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #ddd;background:#fff;color:#1f1f1f}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#1f1f1f;color:#fff;font-weight:700;cursor:pointer}
-button:disabled{opacity:.6}
-#error{display:none;background:#fce8e6;color:#a50e0e;padding:12px;border-radius:12px;margin:10px 0;text-align:left}
-.links a{color:#4285f4;margin:0 6px;font-size:13px;text-decoration:none}
-#app{display:none;height:100vh;flex-direction:column;overflow:hidden;background:#ffffff}
-#topbar{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#ffffff}
-.iconBtn{width:40px;height:40px;background:none;color:#1f1f1f;font-size:22px;padding:6px;border-radius:50%}
-#title{flex:1;text-align:center;font-size:20px;font-weight:600}
-#messages{flex:1;overflow-y:auto;padding:20px 16px;max-width:800px;width:100%;margin:0 auto;background:#ffffff}
-.helloSmall{font-size:20px;margin:20px 0 4px}
-.hello{font-size:32px;line-height:1.25;margin:0 0 24px;font-weight:600}
-.chip{display:block;width:fit-content;background:#f0f4f9;padding:14px 20px;border-radius:24px;margin:10px 0;cursor:pointer;font-size:16px}
-.msg{padding:10px 0;line-height:1.6;white-space:pre-wrap;font-size:16px}
-.msg.user{background:#f0f4f9;padding:12px 18px;border-radius:24px;margin-left:auto;max-width:85%;width:fit-content}
-.msg img{max-width:240px;border-radius:12px;display:block;margin-bottom:8px}
-.actions{display:flex;gap:18px;padding:8px 0 16px;font-size:18px;color:#444}
-.actions span{cursor:pointer}
-.spark{color:#f9ab00;font-size:22px;margin:8px 0}
-.disclaimer{font-size:13px;color:#444;margin-top:8px}
-#preview{display:none;padding:8px 16px;background:#fff}
-#preview img{height:70px;border-radius:12px}
-#inputbar{background:#fff;border-top:1px solid #eee;border-radius:24px 24px 0 0;padding:14px 16px 18px;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
-#text{width:100%;border:0;margin:0;padding:8px 0;font-size:16px;background:none}
-#text:focus{outline:none}
-#inputrow{display:flex;align-items:center;gap:8px;margin-top:8px}
-.pill{border:1px solid #ddd;background:#fff;color:#1f1f1f;border-radius:20px;padding:8px 14px;font-size:14px;width:auto}
-.sendBtn{width:44px;height:44px;border-radius:50%;padding:0;font-size:18px;background:#e8eef7;color:#888;margin-left:auto}
-.sendBtn.active{background:#4285f4;color:#fff}
-#sidebar{position:fixed;inset:0 auto 0 0;width:82%;max-width:320px;background:#ffffff;z-index:20;padding:16px;display:none;flex-direction:column;gap:8px;box-shadow:2px 0 16px rgba(0,0,0,.15)}
-#sidebar.open{display:flex}
-#search{border-radius:28px;background:#f0f4f9;border:0;padding:14px 18px;margin:0}
-.menuItem{padding:14px 8px;font-size:16px;cursor:pointer}
-#history{flex:1;overflow-y:auto}
-.histItem{padding:14px 8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px;border-radius:12px}
-.histItem.active{background:#f0f4f9}
-#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:15}
-.sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}
-.sheetBox{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 20px 24px}
-.handle{width:40px;height:4px;background:#ccc;border-radius:2px;margin:8px auto 16px}
-.sheetItem{padding:16px 4px;font-size:17px;cursor:pointer;display:flex;gap:16px;align-items:center}
+*{box-sizing:border-box;font-family:system-ui;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#05070d;color:#fff;padding-bottom:85px}
+header{padding:18px;background:linear-gradient(135deg,#0b2a5b,#05070d);border-bottom:1px solid #123}
+h2,h3{margin:6px 0}
+.card{background:#121826;border:1px solid #1e2a44;border-radius:18px;padding:16px;margin:12px}
+.btn{background:linear-gradient(90deg,#00a3ff,#0077ff);border:0;color:#fff;padding:14px;border-radius:14px;width:100%;font-weight:800;font-size:15px}
+.btn2{background:#1e2a44;border:0;color:#fff;padding:10px 14px;border-radius:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{background:#0b1220;padding:12px;border-radius:12px;border:1px solid #1e2a44;text-align:center}
+.stat b{font-size:17px;color:#00cfff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1220;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #1e2a44;z-index:50}
+nav button{background:none;border:0;color:#8aa;font-size:12px;font-weight:700}
+nav button.active{color:#00cfff}
+.page{display:none}.page.active{display:block}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #1e2a44;background:#0b1220;color:#fff;margin:6px 0}
+.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.tab{background:#1e2a44;padding:8px 14px;border-radius:20px;border:0;color:#fff;font-weight:700}
+.tab.active{background:#00a3ff}
+.app{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1e2a44}
+.icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#00a3ff,#7b2fff);display:flex;align-items:center;justify-content:center;font-weight:900}
+.app b{flex:1}
+.add{background:#00a3ff;border:0;color:#fff;padding:8px 12px;border-radius:10px;font-weight:800}
+.added{background:#143d2b;color:#2eff8b}
+#dragon{display:none;position:fixed;inset:0;background:radial-gradient(circle,#062a4d,#000 70%);z-index:99;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.dragon{font-size:110px;animation:fly 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 35px #00cfff) drop-shadow(0 0 70px #0077ff)}
+@keyframes fly{from{transform:translateY(14px) scale(1) rotate(-2deg)}to{transform:translateY(-18px) scale(1.1) rotate(2deg)}}
+#sheet{display:none;position:fixed;inset:auto 0 0 0;max-height:85vh;overflow:auto;background:#0b1220;border-radius:24px 24px 0 0;padding:18px;z-index:80;border-top:2px solid #00a3ff}
+#bubble{position:fixed;left:0;top:45%;width:48px;height:64px;background:linear-gradient(180deg,#00cfff,#0077ff);border-radius:0 16px 16px 0;display:none;align-items:center;justify-content:center;font-weight:900;font-size:20px;z-index:90;box-shadow:0 0 20px #00a3ff}
+#panel{display:none;position:fixed;left:56px;top:18%;width:300px;background:rgba(5,10,20,.96);border:1px solid #00a3ff;border-radius:18px;padding:14px;z-index:91}
+.tool{display:flex;justify-content:space-between;align-items:center;background:#121826;padding:10px;border-radius:12px;margin:6px 0}
+.switch{width:46px;height:26px;background:#1e2a44;border-radius:20px;position:relative}
+.switch.on{background:#00a3ff}
+.switch:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.switch.on:after{left:23px}
+canvas{width:100%;background:#0b1220;border-radius:12px;border:1px solid #1e2a44}
+#touchArea{height:260px;touch-action:none}
+.progress{height:10px;background:#1e2a44;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#00cfff,#00ff88)}
+.small{font-size:12px;color:#8aa}
 </style>
 </head>
 <body>
-
-<div id="welcome">
-  <div style="font-size:28px;margin-bottom:8px">Hai 👋</div>
-  <div class="biglogo">Snap<span>AI</span> V4</div>
-  <p>Masukin API Key lu buat mulai</p>
-  <select id="provider">
-    <option value="groq">Groq</option>
-    <option value="gemini">Gemini - Bisa Foto</option>
-    <option value="openrouter">OpenRouter - Bisa Foto</option>
-    <option value="cerebras">Cerebras</option>
-  </select>
-  <select id="model"></select>
-  <input id="apikey" type="password" placeholder="Paste API Key lu di sini">
-  <div id="error"></div>
-  <button id="loginBtn" onclick="login()">MASUK</button>
-  <div class="links" style="margin-top:14px">
-    <a href="https://console.groq.com/keys" target="_blank">Groq</a>
-    <a href="https://aistudio.google.com/apikey" target="_blank">Gemini</a>
-    <a href="https://openrouter.ai/settings/keys" target="_blank">OpenRouter</a>
-    <a href="https://cloud.cerebras.ai" target="_blank">Cerebras</a>
-  </div>
+<div id="dragon">
+<div class="dragon">🐉</div>
+<h1 style="color:#00cfff;margin:0">SnapSPACE</h1>
+<p>Meluncur ke Game Space...</p>
+<div class="progress" style="width:70%"><div id="loadBar" style="width:0%"></div></div>
+<p id="loadTxt">0%</p>
 </div>
-
-<div id="app">
-  <div id="topbar">
-    <button class="iconBtn" onclick="toggleSidebar(true)">☰</button>
-    <div id="title">SnapAI</div>
-  </div>
-  <div id="messages"></div>
-  <div id="preview"><img id="previewImg"><button onclick="clearImage()" style="width:auto;padding:6px 12px;margin-left:8px;background:#eee;color:#000">Hapus foto</button></div>
-  <div id="inputbar">
-    <input id="text" placeholder="Minta SnapAI">
-    <div id="inputrow">
-      <button class="iconBtn" id="attachBtn" onclick="openSheet()">＋</button>
-      <button class="pill" id="modelPill" onclick="cycleModel()">Otomatis</button>
-      <button class="iconBtn" onclick="voiceInput()">🎤</button>
-      <button class="sendBtn" id="sendBtn" onclick="send()">➤</button>
-    </div>
-  </div>
+<div id="bubble" onclick="togglePanel()">S</div>
+<div id="panel">
+<h3>SnapSPACE • AX-MODE</h3>
+<p class="small">FPS <b id="pFps">60</b> • CPU 0.90 GHz • RAM 65%</p>
+<div id="tools"></div>
+<button class="btn" onclick="togglePanel()">Tutup Panel</button>
 </div>
-
-<div id="overlay" onclick="toggleSidebar(false)"></div>
-<div id="sidebar">
-  <input id="search" placeholder="🔍 Telusuri percakapan" oninput="renderHistory()">
-  <div class="menuItem" onclick="newChat();toggleSidebar(false)">✏️ Percakapan baru</div>
-  <div style="color:#444;margin:12px 8px 4px">Percakapan</div>
-  <div id="history"></div>
-  <button onclick="logout()" style="background:#fff;color:#000;border:1px solid #ddd">Logout</button>
+<header>
+<h2>SnapSPACE</h2>
+<p class="small">v1.0.0 • Player: Virmanzz • Oppo A1K</p>
+</header>
+<section id="page-home" class="page active">
+<div class="card">
+<h3>🐉 Masuk ke Game Space</h3>
+<p>Touch Optimize + Overlay REDMAGIC-style</p>
+<div class="grid">
+<div class="stat">Mode<br><b>Game Space</b></div>
+<div class="stat">Biaya<br><b>FREE</b></div>
+</div><br>
+<button class="btn" onclick="enterSpace()">Tahan untuk Main</button>
 </div>
-
-<div class="sheet" id="sheet" onclick="closeSheet()">
-  <div class="sheetBox" onclick="event.stopPropagation()">
-    <div class="handle"></div>
-    <div class="sheetItem" onclick="pickImage('camera')">📷 Kamera</div>
-    <div class="sheetItem" onclick="pickImage('gallery')">🖼️ Galeri</div>
-    <div class="sheetItem" onclick="pickImage('gallery')">📎 File</div>
-  </div>
+<div class="card">
+<h3>Perpustakaan Game <span id="libCount">1/10</span></h3>
+<p class="small">TERAKHIR DIMAINKAN</p>
+<div class="app"><div class="icon">PC</div><b>Party Craft<br><span class="small">42m • Siap Dimainkan</span></b><button class="add" onclick="enterSpace()">▶ Main</button></div>
+<br><button class="btn2" onclick="openSheet()">+ Tambah Game</button>
 </div>
-<input type="file" id="fileInput" accept="image/*" style="display:none">
-
+<div class="card">
+<h3>Status Cepat</h3>
+<div class="grid3">
+<div class="stat">Suhu<br><b>38°C</b></div>
+<div class="stat">Ping<br><b>65ms</b></div>
+<div class="stat">Baterai<br><b id="bat1">27%</b></div>
+</div>
+</div>
+</section>
+<section id="page-perf" class="page">
+<div class="card">
+<h3>Performa</h3>
+<div class="tabs">
+<button class="tab active">CPU</button><button class="tab">GPU</button><button class="tab">RAM</button><button class="tab">FPS 60 Hz</button>
+</div>
+<canvas id="graph" height="140"></canvas>
+<p class="small">Grafik 60 detik terakhir</p>
+<div class="grid">
+<div class="stat">CPU<br><b>0.90-1.22 GHz</b></div>
+<div class="stat">Performa<br><b>128%</b></div>
+<div class="stat">Suhu<br><b>37-38°C Normal</b></div>
+<div class="stat">Ping DNS<br><b>65-84 ms</b></div>
+</div>
+</div>
+<div class="card">
+<h3>Bersihkan RAM</h3>
+<p>Terpakai: <b>65% • 1,1 / 2 GB</b></p>
+<div class="progress"><div style="width:65%"></div></div><br>
+<button class="btn" onclick="cleanRam()">Bersihkan RAM</button>
+<p id="ramTxt" class="small"></p>
+</div>
+</section>
+<section id="page-bat" class="page">
+<div class="card">
+<h3>Baterai</h3>
+<h1 id="batBig">27%</h1>
+<div class="progress"><div id="batBar" style="width:27%"></div></div><br>
+<div class="grid">
+<div class="stat">Suhu<br><b>38.0°C</b></div>
+<div class="stat">Tegangan<br><b>3.64 V</b></div>
+<div class="stat">Arus<br><b>-326 mA</b></div>
+<div class="stat">Kesehatan<br><b>Baik</b></div>
+<div class="stat">Pengisian<br><b>Fast Charge</b></div>
+<div class="stat">Status<br><b>Normal</b></div>
+</div><br>
+<div class="tool"><span>Hemat Baterai</span><div class="switch" onclick="this.classList.toggle('on')"></div></div>
+<div class="tool"><span>Mode Game Hemat</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+</div>
+</section>
+<section id="page-opt" class="page">
+<div class="card">
+<h3>Game Optimize</h3>
+<div class="tabs"><button class="tab">Mapping</button><button class="tab active">Tes Sentuh</button><button class="tab">Fix Touch</button></div>
+<div class="grid">
+<div class="stat">Layar<br><b>CPH1923</b></div>
+<div class="stat">Refresh<br><b>60 Hz</b></div>
+<div class="stat">Jari Maks<br><b>10</b></div>
+<div class="stat">Resolusi<br><b>1560x720</b></div>
+</div>
+</div>
+<div class="card">
+<h3>Tes Layar - Sentuh Area Ini</h3>
+<canvas id="touchArea"></canvas>
+<p class="small">Sentuhan: <b id="touchCount">0</b> • Area mati 91% • Ghost touch 95</p>
+<button class="btn2" onclick="clearTouch()">Reset Tes</button>
+</div>
+<div class="card">
+<h3>Pengaturan Sentuh</h3>
+<div class="tool"><span>Akselerasi Sentuhan</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+<div class="tool"><span>Tampilkan Ketukan</span><div class="switch" onclick="this.classList.toggle('on')"></div></div>
+<div class="tool"><span>Fix Touch Delay</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+</div>
+</section>
+<div id="sheet">
+<h3>Tambah Game <span class="small" id="addedTxt">1 ditambahkan</span> <button class="btn2" style="float:right" onclick="closeSheet()">X</button></h3>
+<input id="search" placeholder="Cari aplikasi" oninput="renderApps()">
+<div class="tabs"><button class="tab active">Semua</button><button class="tab">Game</button><button class="tab">Aplikasi</button></div>
+<div class="tabs"><button class="tab active">Ditambahkan</button><button class="tab">Belum Ditambahkan</button></div>
+<p class="small">TERDETEKSI • 50</p>
+<div id="appList"></div>
+</div>
+<nav>
+<button onclick="go('home',this)" class="active">⌂<br>Home</button>
+<button onclick="go('perf',this)">📈<br>Performa</button>
+<button onclick="go('bat',this)">🔋<br>Baterai</button>
+<button onclick="go('opt',this)">⚙<br>Optimize</button>
+</nav>
 <script>
-const models={groq:["llama-3.3-70b-versatile","llama-3.1-8b-instant","gemma2-9b-it","mixtral-8x7b-32768","qwen-qwq-32b","deepseek-r1-distill-llama-70b"],gemini:["gemini-2.0-flash","gemini-2.0-flash-lite","gemini-1.5-flash","gemini-1.5-pro"],openrouter:["deepseek/deepseek-r1:free","meta-llama/llama-3.3-70b-instruct:free","google/gemma-3-27b-it:free","qwen/qwen-2.5-72b-instruct:free"],cerebras:["llama3.1-8b","llama-3.3-70b","qwen-3-32b"]};
-let currentChatId=null,attachedImage=null,lastPrompt="";
-const providerEl=document.getElementById('provider'),modelEl=document.getElementById('model'),errorEl=document.getElementById('error');
-function updateModels(){modelEl.innerHTML=models[providerEl.value].map(m=>`<option>${m}</option>`).join('')}
-providerEl.onchange=updateModels;updateModels();
-function showError(m){errorEl.style.display='block';errorEl.textContent='Kode Error: '+m}
-async function testKey(p,k){
-  try{
-    let r;
-    if(p==='gemini') r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));
-    else{
-      let url='';
-      if(p==='groq') url='https://api.groq.com/openai/v1/chat/completions';
-      if(p==='openrouter') url='https://openrouter.ai/api/v1/chat/completions';
-      if(p==='cerebras') url='https://api.cerebras.ai/v1/chat/completions';
-      const testModel=models[p][0];
-      r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:testModel,messages:[{role:'user',content:'hi'}],max_tokens:1})});
-    }
-    return r.ok;
-  }catch(e){return false}
+const apps=["Party Craft","Acode","AhaTik Downloader","App Market","by.U","CapCut","Mobile Legends","Free Fire","PUBG Mobile","Roblox","Minecraft","Genshin Impact","WhatsApp","TikTok","YouTube","Instagram","Spotify","Chrome","Telegram","Discord","SnapX","Zayon","Axeron","MT Manager","SAI","AntiSplit","Kinemaster","Alight Motion","PicsArt","Canva","Netflix","Disney+","Shopee","Tokopedia","GoPay","DANA","OVO","BRI Mobile","BCA Mobile","MyTelkomsel","Google Play","Files","Kamera","Galeri","Musik","Video","Pengaturan","Jam","Kalkulator","Catatan"];
+let added=new Set(["Party Craft"]);
+function renderApps(){
+let q=document.getElementById('search').value.toLowerCase();
+document.getElementById('appList').innerHTML=apps.filter(a=>a.toLowerCase().includes(q)).map(a=>`<div class="app"><div class="icon">${a.slice(0,2).toUpperCase()}</div><b>${a}</b><button class="add ${added.has(a)?'added':''}" onclick="toggleApp('${a}')">${added.has(a)?'✓ Ditambahkan':'+ Tambah'}</button></div>`).join('');
+document.getElementById('addedTxt').textContent=added.size+' ditambahkan';
+document.getElementById('libCount').textContent=added.size+'/10';
 }
-async function login(){errorEl.style.display='none';const p=providerEl.value,m=modelEl.value,k=document.getElementById('apikey').value.trim();if(!k){showError('API Key masih kosong bre');return}const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Mengecek key...';const valid=await testKey(p,k);btn.disabled=false;btn.textContent='MASUK';if(!valid){showError('API Key salah atau provider gak cocok');return}localStorage.setItem('snap2_provider',p);localStorage.setItem('snap2_model',m);localStorage.setItem('snap2_key',k);enterApp()}
-function enterApp(){document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('modelPill').textContent=localStorage.getItem('snap2_model')||'Otomatis';if(!localStorage.getItem('snap2_chats'))localStorage.setItem('snap2_chats','[]');const chats=getChats();if(chats.length>0){openChat(chats[0].id)}else{newChat()}renderHistory();updatePhotoLock()}
-function logout(){['snap2_provider','snap2_model','snap2_key'].forEach(x=>localStorage.removeItem(x));location.reload()}
-if(localStorage.getItem('snap2_key'))enterApp();
-function cycleModel(){const p=localStorage.getItem('snap2_provider');const list=models[p];let i=list.indexOf(localStorage.getItem('snap2_model'));i=(i+1)%list.length;localStorage.setItem('snap2_model',list[i]);document.getElementById('modelPill').textContent=list[i];updatePhotoLock()}
-function updatePhotoLock(){
-  const p=localStorage.getItem('snap2_provider');
-  const canPhoto=(p==='gemini'||p==='openrouter');
-  const btn=document.getElementById('attachBtn');
-  if(!btn)return;
-  btn.textContent=canPhoto?'＋':'🔒';
-  btn.style.opacity=canPhoto?'1':'0.5';
+function toggleApp(a){added.has(a)?added.delete(a):added.add(a);renderApps();}
+function openSheet(){document.getElementById('sheet').style.display='block';renderApps();}
+function closeSheet(){document.getElementById('sheet').style.display='none';}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function enterSpace(){
+let d=document.getElementById('dragon');d.style.display='flex';let p=0;
+let iv=setInterval(()=>{p+=5;document.getElementById('loadBar').style.width=p+'%';document.getElementById('loadTxt').textContent=p+'%';if(p>=100){clearInterval(iv);d.style.display='none';document.getElementById('bubble').style.display='flex';alert('SnapSPACE aktif! Pencet bubble S biru di pinggir buat buka panel gaming.');}},80);
 }
-function getChats(){return JSON.parse(localStorage.getItem('snap2_chats')||'[]')}
-function saveChats(c){localStorage.setItem('snap2_chats',JSON.stringify(c))}
-function toggleSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('overlay').style.display=open?'block':'none'}
-function newChat(){
-  currentChatId=Date.now().toString();
-  document.getElementById('messages').innerHTML=`<div class="helloSmall">Hai 👋</div><div class="hello">Sebaiknya kita mulai dari mana?</div><span class="chip" onclick="quick('Jelasin foto ini secara detail')">🖼️ Jelasin foto</span><span class="chip" onclick="quick('Tulis apa saja tentang AI')">Tulis apa saja</span><span class="chip" onclick="quick('Kembangkan ide bisnis kopi')">Kembangkan ide</span>`;
-  renderHistory();
-}
-function quick(t){document.getElementById('text').value=t;send()}
-function renderHistory(){const q=document.getElementById('search').value.toLowerCase();const chats=getChats().filter(c=>c.title.toLowerCase().includes(q));document.getElementById('history').innerHTML=chats.map(c=>`<div class="histItem ${c.id===currentChatId?'active':''}" onclick="openChat('${c.id}');toggleSidebar(false)"><span>${c.title.slice(0,32)}</span><span onclick="event.stopPropagation();deleteChat('${c.id}')">🗑️</span></div>`).join('')||'<div style="color:#777;padding:10px">Belum ada percakapan</div>'}
-function openChat(id){currentChatId=id;const c=getChats().find(x=>x.id===id);if(!c)return;document.getElementById('messages').innerHTML=c.messages.map(m=>m.role==='user'?`<div class="msg user">${m.img?`<img src="${m.img}">`:''}${m.text}</div>`:`<div class="spark">⚡</div><div class="msg">${m.text}</div>`).join('');renderHistory()}
-function deleteChat(id){saveChats(getChats().filter(c=>c.id!==id));if(id===currentChatId)newChat();renderHistory()}
-function saveMsg(role,text,img){let chats=getChats();let c=chats.find(x=>x.id===currentChatId);if(!c){c={id:currentChatId,title:text||'Foto',messages:[]};chats.unshift(c)}c.messages.push({role,text,img});saveChats(chats);renderHistory()}
-function openSheet(){
-  const p=localStorage.getItem('snap2_provider');
-  if(p!=='gemini'&&p!=='openrouter'){alert('🔒 Provider ini gak bisa foto wok. Ganti ke Gemini / OpenRouter dulu.');return}
-  document.getElementById('sheet').style.display='block';
-}
-function closeSheet(){document.getElementById('sheet').style.display='none'}
-function pickImage(type){closeSheet();const inp=document.getElementById('fileInput');if(type==='camera')inp.setAttribute('capture','environment');else inp.removeAttribute('capture');inp.click()}
-document.getElementById('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{attachedImage={dataUrl:reader.result,base64:reader.result.split(',')[1],mime:f.type};document.getElementById('preview').style.display='block';document.getElementById('previewImg').src=reader.result};reader.readAsDataURL(f)};
-function clearImage(){attachedImage=null;document.getElementById('preview').style.display='none';document.getElementById('fileInput').value=''}
-function voiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Mic gak didukung di HP ini bre');return}const r=new SR();r.lang='id-ID';r.onresult=e=>{document.getElementById('text').value=e.results[0][0].transcript;document.getElementById('sendBtn').classList.add('active')};r.start()}
-function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u)}
-async function send(regenText){
-  const input=document.getElementById('text');let text=regenText||input.value.trim();if(!text&&!attachedImage)return;if(!text)text='Jelasin foto ini secara detail';lastPrompt=text;input.value='';document.getElementById('sendBtn').classList.remove('active');
-  const provider=localStorage.getItem('snap2_provider'),model=localStorage.getItem('snap2_model'),key=localStorage.getItem('snap2_key');const box=document.getElementById('messages');if(box.querySelector('.hello'))box.innerHTML='';
-  const imgUrl=attachedImage?attachedImage.dataUrl:null;if(!regenText){box.innerHTML+=`<div class="msg user">${imgUrl?`<img src="${imgUrl}">`:''}${text}</div>`;saveMsg('user',text,imgUrl)}
-  const wrap=document.createElement('div');wrap.innerHTML=`<div class="spark">⚡</div>`;const aiDiv=document.createElement('div');aiDiv.className='msg';aiDiv.textContent='...';wrap.appendChild(aiDiv);box.appendChild(wrap);box.scrollTop=box.scrollHeight;
-  const imgToSend=attachedImage;clearImage();
-  try{
-    if(provider==='gemini'){const parts=[{text}];if(imgToSend)parts.push({inlineData:{mimeType:imgToSend.mime,data:imgToSend.base64}});const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}]})});if(!r.ok){const e=await r.text();throw new Error(r.status+': '+e.slice(0,250))}const d=await r.json();aiDiv.textContent=d.candidates?.[0]?.content?.parts?.[0]?.text||'No response'}
-    else{let url='';if(provider==='groq')url='https://api.groq.com/openai/v1/chat/completions';if(provider==='openrouter')url='https://openrouter.ai/api/v1/chat/completions';if(provider==='cerebras')url='https://api.cerebras.ai/v1/chat/completions';let content=text;if(imgToSend&&provider==='openrouter')content=[{type:'text',text},{type:'image_url',image_url:{url:imgToSend.dataUrl}}];else if(imgToSend){aiDiv.textContent='Kode Error: Provider ini gak bisa baca foto bre, ganti ke Gemini / OpenRouter dulu.';return}const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'user',content}]})});if(!r.ok){const e=await r.text();throw new Error(r.status+': '+e.slice(0,250))}const d=await r.json();aiDiv.textContent=d.choices?.[0]?.message?.content||'No response'}
-    const act=document.createElement('div');act.className='actions';act.innerHTML=`<span onclick="send(lastPrompt)">↻</span><span onclick="navigator.clipboard.writeText(this.parentElement.previousElementSibling.textContent)">⧉</span><span onclick="speak(this.parentElement.previousElementSibling.textContent)" style="margin-left:auto">🔊</span>`;wrap.appendChild(act);
-    const disc=document.createElement('div');disc.className='disclaimer';disc.textContent='SnapAI bukanlah manusia dan dapat melakukan kesalahan, jadi periksa kembali responsnya.';wrap.appendChild(disc);
-    saveMsg('ai',aiDiv.textContent,null);
-  }catch(e){aiDiv.textContent='Kode Error: '+e.message}
-  box.scrollTop=box.scrollHeight;
-}
-document.getElementById('text').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-document.getElementById('text').addEventListener('input',e=>{document.getElementById('sendBtn').classList.toggle('active',e.target.value.trim().length>0)});
+function togglePanel(){let p=document.getElementById('panel');p.style.display=p.style.display=='block'?'none':'block';}
+const tools=["Refresh Rate","Information Monitor","Tuner DNS","Crosshair","Boost Cepat","Kalibrasi Gyro","Kunci Rotasi","Jangan Ganggu","Kunci Kecerahan","Akselerasi Sentuhan","Tangkapan Layar","Tampilkan Ketukan"];
+document.getElementById('tools').innerHTML=tools.map(t=>`<div class="tool"><span>${t}</span><div class="switch" onclick="this.classList.toggle('on')"></div></div>`).join('');
+function cleanRam(){document.getElementById('ramTxt').textContent='RAM dibersihkan! Bebas: 900 MB';}
+let c=document.getElementById('graph'),x=c.getContext('2d');c.width=340;
+setInterval(()=>{x.clearRect(0,0,340,140);x.strokeStyle='#00cfff';x.lineWidth=2;x.beginPath();for(let i=0;i<34;i++){let y=70+Math.sin(i/3+Date.now()/500)*30+Math.random()*10;i?x.lineTo(i*10,y):x.moveTo(0,y);}x.stroke();document.getElementById('pFps').textContent=55+Math.floor(Math.random()*6);},500);
+let tc=document.getElementById('touchArea'),tx=tc.getContext('2d'),cnt=0;tc.width=340;tc.height=260;
+tc.addEventListener('touchmove',e=>{e.preventDefault();let r=tc.getBoundingClientRect();for(let t of e.touches){tx.fillStyle='#00cfff';tx.beginPath();tx.arc(t.clientX-r.left,t.clientY-r.top,14,0,7);tx.fill();cnt++;}document.getElementById('touchCount').textContent=cnt;});
+function clearTouch(){tx.clearRect(0,0,340,260);cnt=0;document.getElementById('touchCount').textContent=0;}
+if(navigator.getBattery)navigator.getBattery().then(b=>{let v=Math.round(b.level*100);document.getElementById('bat1').textContent=v+'%';document.getElementById('batBig').textContent=v+'%';document.getElementById('batBar').style.width=v+'%';});
+renderApps();
 </script>
 </body>
-    </html>
+  </html>
